@@ -11,10 +11,10 @@ url: https://plistt.netlify.app/ehdfc3.plist
 url: https://plistt.netlify.app/evtgrup1.plist
 
 🌼 Esign VTGrup V2
-https://plistt.netlify.app/evtgrup2.plist
+url: https://plistt.netlify.app/evtgrup2.plist
 
-Zalo
-url: https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/Hhhu
+🌼 Esign VTGrup V3
+url: https://plistt.netlify.app/evtgrup3.plist
 
 Facebook
 url: https://sub4unlock.io/9ziKTjh.plist
