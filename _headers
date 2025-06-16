@@ -1,2 +1,5 @@
 /esign.txt
   Access-Control-Allow-Origin: *
+
+/cert.txt
+  Access-Control-Allow-Origin: *
