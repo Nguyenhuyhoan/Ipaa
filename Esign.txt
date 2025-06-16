@@ -40,6 +40,15 @@ url: https://plistt.netlify.app/evnelec.plist
 🌼 Esign VNTech
 url: https://plistt.netlify.app/evntech.plist
 
+🌼 Esign Kotak V1
+url: https://plistt.netlify.app/ekotak1.plist
+
+Test
+url: https://plistt.netlify.app/hh
+
+Test
+url: https://plistt.netlify.app/hh
+
 Test
 url: https://plistt.netlify.app/hh
 
