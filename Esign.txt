@@ -10,8 +10,8 @@ url: https://plistt.netlify.app/ehdfc3.plist
 🌼 Esign VTGrup V1
 url: https://plistt.netlify.app/evtgrup1.plist
 
-Lazada
-url: https://sub4unlock.io/9ziKT.plist
+🌼 Esign VTGrup V2
+https://plistt.netlify.app/evtgrup2.plist
 
 Zalo
 url: https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/Hhhu
