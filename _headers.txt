@@ -1,2 +1,0 @@
-/esign.txt
-  Access-Control-Allow-Origin: http://hoacuctrang.wap.sh
