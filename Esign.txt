@@ -37,8 +37,8 @@ url: https://plistt.netlify.app/enation.plist
 🌼 Esign VNElec
 url: https://plistt.netlify.app/evnelec.plist
 
-Test
-url: https://sub4unlock.io/9ziKT.plist
+🌼 Esign VNTech
+url: https://plistt.netlify.app/evntech.plist
 
 Test
 url: https://plistt.netlify.app/hh
