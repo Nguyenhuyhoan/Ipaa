@@ -48,4 +48,8 @@ url: https://plistt.netlify.app/ekotak2.plist
 
 🌼 Esign Kotak V3
 url: https://plistt.netlify.app/ekotak3.plist
+
+🌼 Esign Sunshi
+url: https://plistt.netlify.app/esunshi.plist
+
 Bbh🌼
