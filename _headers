@@ -3,3 +3,9 @@
 
 /chungchi.txt
   Access-Control-Allow-Origin: *
+
+/token.js
+  Access-Control-Allow-Origin: *
+
+/chicken.js
+  Access-Control-Allow-Origin: *
