@@ -6,6 +6,9 @@
 🌼 Esign EEO V1
 url: https://plistt.netlify.app/eeeo1.plist
 
+🌼 Esign EEO V2
+url: https://plistt.netlify.app/eeeo2.plist
+
 🌼 Esign HDFC V1 
 url: https://plistt.netlify.app/ehdfc1.plist
 
