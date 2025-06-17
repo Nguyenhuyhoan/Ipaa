@@ -1,2 +1,0 @@
-const TOYOTO = ‘Z2hwX0pEVE9nYTJaYWQ0QU9JTGh1SVZZVHdXSDFtODRMTjNJem5RRA==’;
-const token = atob(TOYOTO);
