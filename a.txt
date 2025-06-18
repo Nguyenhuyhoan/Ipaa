@@ -14,13 +14,13 @@ url: https://plistt.netlify.app/ehdfc2.plist
 Esign HDFC V3
 url: https://plistt.netlify.app/ehdfc3.plist
 
-Esign VTGrup V1
+Esign VTGrup 1
 url: https://plistt.netlify.app/evtgrup1.plist
 
-Esign VTGrup V2
+Esign VTGrup 2
 url: https://plistt.netlify.app/evtgrup2.plist
 
-Esign VTGrup V3
+Esign VTGrup 3
 url: https://plistt.netlify.app/evtgrup3.plist
 
 Esign Central
