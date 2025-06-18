@@ -1,11 +1,11 @@
 /esign.txt
   Access-Control-Allow-Origin: *
 
-/chungchi.txt
-  Access-Control-Allow-Origin: *
-
 /trollx.txt
   Access-Control-Allow-Origin: *
 
-/chicken.js
+/chungchi.txt
+  Access-Control-Allow-Origin: *
+
+/a.txt
   Access-Control-Allow-Origin: *
