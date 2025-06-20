@@ -46,10 +46,10 @@ url: https://plistt.netlify.app/etoyota5.plist
 Esign VNTech
 url: https://plistt.netlify.app/evntech.plist
 
-Esign Sunshi V1
+Esign Sunshi 1
 url: https://plistt.netlify.app/esunshi1.plist
 
-Esign Sunshi V2
+Esign Sunshi 2
 url: https://plistt.netlify.app/esunshi2.plist
 
 Esign Kotak V1
