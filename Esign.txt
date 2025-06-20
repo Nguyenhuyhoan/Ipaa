@@ -28,19 +28,19 @@ url: https://plistt.netlify.app/evtgrup3.plist
 Esign Central
 url: https://plistt.netlify.app/ecentral.plist
 
-Esign Toyota V1
+Esign Toyota 1
 url: https://plistt.netlify.app/etoyota1.plist
 
-Esign Toyota V2
+Esign Toyota 2
 url: https://plistt.netlify.app/etoyota2.plist
 
-Esign Toyota V3
+Esign Toyota 3
 url: https://plistt.netlify.app/etoyota3.plist
 
-Esign Toyota V4
+Esign Toyota 4
 url: https://plistt.netlify.app/etoyota4.plist
 
-Esign Toyota V5
+Esign Toyota 5
 url: https://plistt.netlify.app/etoyota5.plist
 
 Esign VNTech
