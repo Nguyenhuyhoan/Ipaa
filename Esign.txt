@@ -1,3 +1,6 @@
+Esign Wuling
+url: https://plistt.netlify.app/ewuling.plist
+
 Esign EEO V1
 url: https://plistt.netlify.app/eeeo1.plist
 
