@@ -1,16 +1,16 @@
-Esign TCL1  ✅
+Esign TCL1  
 url: https://plistt.netlify.app/etcl1.plist
 
-Esign TCL2  ✅
+Esign TCL2  
 url: https://plistt.netlify.app/etcl2.plist
 
-Esign TCL3  ✅
+Esign TCL3  
 url: https://plistt.netlify.app/etcl3.plist
 
-Esign TCL4  ✅
+Esign TCL4  
 url: https://plistt.netlify.app/etcl4.plist
 
-Esign TCL5  ✅
+Esign TCL5  
 url: https://plistt.netlify.app/etcl5.plist
 
 Esign Wuling
