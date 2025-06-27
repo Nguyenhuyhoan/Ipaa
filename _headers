@@ -3,3 +3,9 @@
 
 /chungchi.txt
   Access-Control-Allow-Origin: *
+
+/esign
+  Access-Control-Allow-Origin: *
+
+/chungchi
+  Access-Control-Allow-Origin: *
