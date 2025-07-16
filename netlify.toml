@@ -1,0 +1,5 @@
+# netlify.toml của project ipaa.netlify.app
+
+[[edge_functions]]
+  path = "/*.ipa"  # Chỉ áp dụng function cho các file .ipa
+  function = "ipa-protector"
