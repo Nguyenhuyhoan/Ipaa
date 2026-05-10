@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iOS.CodeVN.Net - Offline</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f5;
+      color: #111;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 16px;
+      padding: 3rem 2.5rem;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: #f0f0f0;
+      color: #666;
+      border: 1px solid #ddd;
+      border-radius: 100px;
+      padding: 4px 14px;
+      margin-bottom: 2rem;
+    }
+    .icon {
+      display: block;
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 1.75rem;
+      opacity: 0.2;
+      color: #111;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 600;
+      color: #111;
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+    }
+    h1 a {
+      color: #111;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: #ccc;
+      margin: 0 auto 1.5rem;
+    }
+    p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.8;
+    }
+    p a {
+      color: #555;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .promo {
+      margin-top: 2rem;
+      padding: 1.25rem 1.5rem;
+      background: #f9f9f9;
+      border: 1px solid #e8e8e8;
+      border-radius: 12px;
+      font-size: 14px;
+      color: #555;
+      line-height: 1.7;
+    }
+    .promo a {
+      color: #111;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer {
+      margin-top: 2rem;
+      font-size: 12px;
+      color: #aaa;
+    }
+    @media (max-width: 480px) {
+      .card { padding: 2rem 1.5rem; }
+      h1 { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">Offline</span>
+    <svg class="icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 24 Q28 6 48 24" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M15 31 Q28 19 41 31" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M22 38 Q28 32 34 38" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <circle cx="28" cy="44" r="2.5" fill="currentColor"/>
+      <line x1="12" y1="8" x2="44" y2="48" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <h1><a href="">IOS Ke Đè.Nét</a> đã ngừng hoạt động!</h1>
+    <div class="divider"></div>
+    <p>
+      Từ ngày 06/05/2026, website <a href="">IOS Ke Đè.Nét</a> sẽ không còn hoạt động nữa.<br><br>
+      Đội ngũ phát triển <a href="">IOS Đè.Nét</a> rất cảm ơn các bạn đã đồng hành cùng chúng tôi trong suốt hơn 800 năm vừa qua.<br><br>
+      Hy vọng một ngày không xa, chúng ta có thể gặp nhau ở một phiên bản khác tốt hơn.
+    </p>
+
+    <div class="promo">
+      🛍️ Nếu bạn có đam mê mua sắm Shopee, Lazada thì có thể ghé qua
+      <a href="" target="_blank" rel="noopener">Húp Với . NÁT</a>
+      và tham gia cùng mình!
+    </div>
+
+    <p class="footer">© 2026 iOS Ke Đè.Nét</p>
+  </div>
+</body>
+</html>
