@@ -1,0 +1,463 @@
+<!DOCTYPE html> 
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Hướng dẫn cài đặt Esign, cung cấp chứng chỉ iOS và cấu hình chặn thu hồi để ký và cài ứng dụng IPA không cần máy tính. Hỗ trợ đa ngôn ngữ.">
+<title data-translate-key="page_title">Hoa Anh Đào - Cài Đặt Esign & Chứng Chỉ iOS</title>
+<link rel="icon" type="image/png" sizes="16x16" href="https://hoaanhdao.netlify.app/icon/iconweb.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://hoaanhdao.netlify.app/icon/iconweb.png">
+<link rel="apple-touch-icon" href="https://hoaanhdao.netlify.app/icon/iconweb.png">
+
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#007bff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#007bff">
+
+<script src="https://hoaanhdao.netlify.app/script/chicken.shit"></script>
+<link rel="stylesheet" href="https://hoaanhdao.netlify.app/style/hoacuctrang.txt">
+
+</head>
+
+<body>
+<main>
+<section id="home" class="hero">
+<h1 data-translate-key="hero_title">HOA ANH ĐÀO</h1>
+<p><a href="https://www.facebook.com/profile.php?id=61552569936923&mibextid=JRoKGi" class="plain-link" data-translate-key="hero_subtitle">TẠO BỞI BÌNH MINH</a></p>
+</section>
+
+<header class="site-header">
+<button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+</button>
+<nav>
+<ul>
+<li><a href="/" class="active" data-translate-key="nav_esign">📥 Cài Đặt Esign</a></li>
+<li><a href="/chanthuhoi" data-translate-key="nav_revoke">🛡️ Tự Tạo Cấu Hình Chặn Thu Hồi</a></li>
+<li><a href="/linkcaiipa" data-translate-key="nav_ipa_link">🔗 Tạo Link Cài IPA</a></li>
+<li><a href="/kyipa" data-translate-key="nav_sign_app">🖋️ Ký IPA Trực Tuyến</a></li>
+<li><a href="/matkhaup12" data-translate-key="nav_p12">🔑 Đổi Mật Khẩu P12</a></li>
+<li><a href="suacert" data-translate-key="nav_p12_info">ℹ️ Sửa Chứng Chỉ Apple</a></li>
+<li><a href="/kyconfig" data-translate-key="nav_sign_mobileconfig">✍️ Ký Cấu Hình Mobileconfig</a></li>
+<li><a href="https://raw.githubusercontent.com/Nguyenhuyhoan/Config/main/ChatAI.mobileconfig" data-translate-key="nav_chat_ai">🧠 Cấu Hình Chat AI</a></li>
+<li><a href="/hotro" data-translate-key="nav_support">💬 Chia Sẻ - Hỗ Trợ</a></li>
+</ul>
+</nav>
+<div id="lang-switcher-container">
+<button class="lang-btn" data-lang="vi">VI</button>
+<button class="lang-btn" data-lang="en">EN</button>
+<button class="lang-btn" data-lang="zh">ZH</button>
+</div>
+</header>
+
+<section id="features" class="features">
+<h2 data-translate-key="section_title_esign">Hướng Dẫn Cài Đặt Esign</h2>
+<div class="tab-container">
+<div class="tab-buttons">
+<button class="tab-button active" data-tab="1" data-translate-key="tab_title_info">📝 Giới Thiệu</button>
+<button class="tab-button" data-tab="2" data-translate-key="tab_title_cert">📜 Lưu Ý</button>
+<button class="tab-button" data-tab="3" data-translate-key="tab_title_video">🖼️ Video & Ảnh</button>
+<button class="tab-button" data-tab="4" data-translate-key="tab_title_install">🚀 Cài Đặt</button>
+</div>
+<hr class="tab-separator">
+<div class="tab-content-panels">
+<div id="tab-content-1" class="tab-content-panel active">
+<h3 class="title-secondary" data-translate-key="tab_title_info">GIỚI THIỆU ESIGN</h3>
+<div class="guide">
+<p data-translate-key="card_info_guide1">Esign là công cụ mạnh mẽ cho phép bạn ký và cài đặt ứng dụng (file .ipa) trực tiếp trên iPhone/iPad mà không cần máy tính hay jailbreak. Đây là giải pháp Sideload hoàn hảo cho cộng đồng iOS.</p>
+<strong data-translate-key="card_info_features_title">Các tính năng chính:</strong>
+<ul data-translate-key="card_info_features_list">
+</ul>
+<p data-translate-key="card_info_guide3">Với Esign, bạn có thể tự do trải nghiệm các ứng dụng tùy biến, phiên bản mod, hoặc thử nghiệm ứng dụng một cách linh hoạt và tiện lợi.</p>
+</div>
+</div>
+<div id="tab-content-2" class="tab-content-panel">
+<h3 class="title-tertiary" data-translate-key="tab_title_cert">LƯU Ý QUAN TRỌNG</h3>
+<div class="guide">
+<p data-translate-key="card_cert_guide1" style="color: red; font-weight: bold;">LƯU Ý QUAN TRỌNG: Để cài đặt và sử dụng Esign cùng các chứng chỉ chia sẻ tại đây, bạn bắt buộc phải cài “Cấu Hình Chặn Thu Hồi” (ở bước đầu tiên trong tab Cài Đặt). Nếu không, hầu hết chứng chỉ đã bị thu hồi sẽ khiến việc cài Esign gần như không thể.</p>
+<p data-translate-key="card_cert_guide2">Các chứng chỉ này tuy đã bị Apple thu hồi, nhưng vẫn có thể sử dụng được nếu bạn biết cách chặn cơ chế thu hồi chứng chỉ của Apple.</p>
+<strong data-translate-key="card_cert_expiry_title">Ngày hết hạn của các chứng chỉ, khi hết hạn sẽ không dùng được:</strong>
+<ul>
+<pre id="content" style="font-family: Arial, sans-serif; color: #ff00ff;">Đang tải dữ liệu Chungchi...</pre>
+</ul>
+
+<p data-translate-key="card_cert_guide3" style="margin-top: 15px;">Nếu bạn cài được nhiều Esign hãy giữ lại một cái và xóa những cái khác để dự phòng khi cần cài đặt lại.</p>
+<p data-translate-key="card_cert_guide4">Cài được Esign nào, hãy sử dụng chứng chỉ tương ứng để ký app, chẳng hạn như nếu cài được EBeijing1, hãy thêm chứng chỉ Beijing1.esigncert. Bạn có thể tìm thấy file Cert.zip (chứng chỉ) ở cuối tab 4.</p>
+
+</div>
+</div>
+<div id="tab-content-3" class="tab-content-panel">
+<h3 class="title-accent" data-translate-key="tab_title_video">VIDEO & ẢNH HƯỚNG DẪN</h3>
+<div class="guide">
+<div style="text-align:center;">
+<p data-translate-key="card_video_guide1">Xem video và ảnh để hiểu rõ cách cài đặt và sử dụng:</p>
+</div>
+<div class="youtube-button-container">
+<a href="youtube://V1TmCVlkFic" class="btn btn-youtube">
+<svg aria-hidden="true" focusable="false" data-prefix="fab" data-icon="youtube" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 42.276 48.284 48.597C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.322 42.003 24.947 48.284 48.597 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.203z"></path></svg>
+Mở YouTube
+</a>
+</div>
+<div style="text-align:center; margin-top: 20px;">
+</div>
+<img src="https://ipaa.pages.dev/EsignPic/1.png" alt="Hướng dẫn Esign 1" loading="lazy" decoding="async" width="750" height="1334">
+<img src="https://ipaa.pages.dev/EsignPic/2.png" alt="Hướng dẫn Esign 2" loading="lazy" decoding="async" width="750" height="1334">
+<img src="https://ipaa.pages.dev/EsignPic/3.png" alt="Hướng dẫn Esign 3" loading="lazy" decoding="async" width="750" height="1334">
+<img src="https://ipaa.pages.dev/EsignPic/4.png" alt="Hướng dẫn Esign 4" loading="lazy" decoding="async" width="750" height="1334">
+<img src="https://ipaa.pages.dev/EsignPic/5.png" alt="Hướng dẫn Esign 5" loading="lazy" decoding="async" width="750" height="1334">
+<img src="https://ipaa.pages.dev/EsignPic/6.png" alt="Hướng dẫn Esign 6" loading="lazy" decoding="async" width="750" height="1334">
+<img src="https://raw.githubusercontent.com/Nguyenhuyhoan/Hotgirl/main/26.jpeg" alt="Ảnh minh họa thêm" loading="lazy" decoding="async" width="1080" height="1350">
+</div>
+</div>
+<div id="tab-content-4" class="tab-content-panel">
+<h3 class="title-custom-green" data-translate-key="tab_title_install">CÀI ĐẶT</h3>
+<div class="guide">
+<div class="guide-actions">
+<h3 data-translate-key="step1_title">Bước 1: Cài Cấu Hình Chặn Thu Hồi (Bắt Buộc)</h3>
+
+<a href="https://hoaanhdao.netlify.app/script/vn.mobileconfig" id="installProfileButton" class="btn btn-primary">BLOCK: REVOKE - OTA - ADS</a>
+
+<div id="step1-next-steps" style="display: none; text-align: left;">
+<hr class="tab-separator">
+<h3 data-translate-key="step1_tt_title">Tiếp theo: Sau khi nhấn Cho Phép:</h3>
+<ul style="list-style-type: decimal; padding-left: 20px; line-height: 1.6; margin-top: 10px;">
+<li data-translate-key="step1_tt_instruction1">Vào <strong>Cài đặt &gt; Đã tải về hồ sơ</strong> (nằm ở ngay dưới tên Apple ID của bạn). Nhấn <strong>Cài đặt</strong> (Install) và làm theo các bước để hoàn tất.</li>
+<li data-translate-key="step1_tt_instruction2">Thoát Cài Đặt, vào lại <strong>Cài đặt &gt; Cài đặt chung &gt; Quản lý VPN & Thiết bị &gt; DNS</strong> và chọn 1 trong 2 cấu hình để kích hoạt.</li>
+</ul>
+</div>
+
+<hr class="tab-separator">
+<h3 data-translate-key="step2_title">Bước 2: Cài Đặt Ứng Dụng Esign</h3>
+<div id="app-container">
+<p id="message">Đang tải danh sách Esign...</p>
+</div>
+<hr class="tab-separator">
+<h3 data-translate-key="step3_title">Bước 3: Tải Gói Chứng Chỉ</h3>
+<a href="#" onclick="this.href = 'https://ipaa.pages.dev/Cert.zip'" class="btn btn-secondary" data-translate-key="btn_step3_download">
+Tải Chứng Chỉ (.esigncert)
+</a>
+<hr class="tab-separator">
+<h3 data-translate-key="step4_title">Bước 4: Thêm Nguồn App IPA Cho Esign</h3>
+<textarea id="githubContentStore" class="hidden-textarea" aria-hidden="true"></textarea>
+<button id="copyAppSourceButton" disabled class="btn btn-tertiary" role="button" tabindex="0" data-translate-key="btn_step4_copy">Sao Chép Nguồn App</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="gallery" class="gallery">
+<h2 data-translate-key="section_title_gallery">Du Lịch Online</h2>
+<div class="gallery-grid">
+<div class="gallery-item"><img src="https://picsum.photos/300/200?random=1" alt="Gallery Image 1" loading="lazy" decoding="async" width="300" height="200"></div>
+<div class="gallery-item"><img src="https://picsum.photos/300/200?random=2" alt="Gallery Image 2" loading="lazy" decoding="async" width="300" height="200"></div>
+<div class="gallery-item"><img src="https://picsum.photos/300/200?random=3" alt="Gallery Image 3" loading="lazy" decoding="async" width="300" height="200"></div>
+<div class="gallery-item"><img src="https://picsum.photos/300/200?random=4" alt="Gallery Image 4" loading="lazy" decoding="async" width="300" height="200"></div>
+<div class="gallery-item"><img src="https://picsum.photos/300/200?random=5" alt="Gallery Image 5" loading="lazy" decoding="async" width="300" height="200"></div>
+<div class="gallery-item"><img src="https://picsum.photos/300/200?random=6" alt="Gallery Image 6" loading="lazy" decoding="async" width="300" height="200"></div>
+<div class="gallery-item"><img src="https://picsum.photos/300/200?random=7" alt="Gallery Image 7" loading="lazy" decoding="async" width="300" height="200"></div>
+<div class="gallery-item"><img src="https://picsum.photos/300/200?random=8" alt="Gallery Image 8" loading="lazy" decoding="async" width="300" height="200"></div>
+<div class="gallery-item"><img src="https://picsum.photos/300/200?random=9" alt="Gallery Image 9" loading="lazy" decoding="async" width="300" height="200"></div>
+<div class="gallery-item"><img src="https://picsum.photos/300/200?random=10" alt="Gallery Image 10" loading="lazy" decoding="async" width="300" height="200"></div>
+</div>
+</section>
+</main>
+
+<footer>
+<p>&copy; <span id="currentYear"></span> <span data-translate-key="footer_text">Công Ty TNHH Forever Alone.</span></p>
+</footer>
+
+<script>
+const translations = { en: {
+page_title: "Hoa Anh Dao - Esign Installer & iOS Certificates", hero_title: "CHERRY BLOSSOM", hero_subtitle: "CREATED BY BINH MINH", nav_esign: "📥 Esign Installer", 
+nav_revoke: "🛡️ Create Revoke Block Profile", nav_ipa_link: "🔗 Create IPA Install Link", nav_sign_app: "🖋️ Online IPA Signing", nav_p12: "🔑 Change P12 Password", nav_p12_info: "ℹ️ Edit Apple Certificate", nav_sign_mobileconfig: "✍️ Sign Mobileconfig Profile", nav_chat_ai: "🧠 Chat AI Profile", nav_support: "💬 Share - Support", section_title_esign: "Esign Installation Guide", tab_title_info: "📝 About Esign", tab_title_cert: "📜 Notes", tab_title_video: "🖼️ Video & Pics", tab_title_install: "🚀 Installation", card_info_guide1: "Esign is a powerful tool that allows you to sign and install applications (.ipa files) directly on your iPhone/iPad without a computer or jailbreak. It's the perfect Sideloading solution for the iOS community.", card_info_features_title: "Key Features:", card_info_features_list: `<li>Sign IPA files with free certificates.</li><li>Sideload apps from outside the App Store.</li><li>Manage your certificate and IPA library.</li><li>Modify IPA files with built-in tools.</li>`, card_info_guide3: "With Esign, you can freely experience customized apps, modded versions, or test applications with flexibility and convenience.",
+card_cert_guide1: "IMPORTANT NOTE: To install and use Esign with the certificates shared here, you must install the 'Anti-Revoke Profile' (in the first step of the Installation tab). Otherwise, most revoked certificates will make installing Esign nearly impossible.",
+card_cert_guide2: "Although these certificates have been revoked by Apple, they can still be used if you know how to block Apple's certificate revocation mechanism.",
+card_cert_guide3: "If you can install multiple Esign versions, keep one and delete the others as a backup in case you need to reinstall.",
+card_cert_guide4: "Whichever Esign you successfully install, use the corresponding certificate to sign apps. For example, if you install EBeijing1, add the Beijing1.esigncert certificate. You can find the Cert.zip file (certificates) at the bottom of Tab 4.",
+card_cert_expiry_title: "Certificate expiration dates (unusable after expiry):", card_video_guide1: "Watch the video and see the pictures to understand how to install and use:",
+step1_title: "Step 1: Install Anti-Revoke Profile (Required)",
+step1_tt_title: "Next: After tapping Allow:",
+step1_tt_instruction1: "Go to <strong>Settings > Profile Downloaded</strong> (located right under your Apple ID name). Tap <strong>Install</strong> and follow the steps to complete.",
+step1_tt_instruction2: "Exit Settings, then go back to <strong>Settings > General > VPN & Device Management > DNS</strong> and select one of the two profiles to activate it.",
+step2_title: "Step 2: Install Esign Application", step3_title: "Step 3: Download Certificate Pack", btn_step3_download: "Download Certificate (.esigncert)", step4_title: "Step 4: Add IPA App Source to Esign", btn_step4_copy: "Copy App Source", section_title_gallery: "Online Tour", footer_text: "Forever Alone LLC.", copy_alert: "App source copied! Paste it into Esign to use.", }, vi: {
+page_title: "Hoa Anh Đào - Cài Đặt Esign & Chứng Chỉ iOS", hero_title: "HOA ANH ĐÀO", hero_subtitle: "TẠO BỞI BÌNH MINH", nav_esign: "📥 Cài Đặt Esign", 
+nav_revoke: "🛡️ Tự Tạo Cấu Hình Chặn Thu Hồi", nav_ipa_link: "🔗 Tạo Link Cài IPA", nav_sign_app: "🖋️ Ký IPA Trực Tuyến", nav_p12: "🔑 Đổi Mật Khẩu P12", nav_p12_info: "ℹ️ Sửa Chứng Chỉ Apple", nav_sign_mobileconfig: "✍️ Ký Cấu Hình Mobileconfig", nav_chat_ai: "🧠 Cấu Hình Chat AI", nav_support: "💬 Chia Sẻ - Hỗ Trợ", section_title_esign: "Hướng Dẫn Cài Đặt Esign", tab_title_info: "📝 Giới Thiệu", tab_title_cert: "📜 Lưu Ý", tab_title_video: "🖼️ Video & Ảnh", tab_title_install: "🚀 Cài Đặt", card_info_guide1: "Esign là công cụ mạnh mẽ cho phép bạn ký và cài đặt ứng dụng (file .ipa) trực tiếp trên iPhone/iPad mà không cần máy tính hay jailbreak. Đây là giải pháp Sideload hoàn hảo cho cộng đồng iOS.", card_info_features_title: "Các tính năng chính:", card_info_features_list: `<li>Ký file IPA bằng chứng chỉ miễn phí.</li><li>Cài ứng dụng bên ngoài App Store (sideload).</li><li>Quản lý thư viện chứng chỉ và file IPA.</li><li>Chỉnh sửa file IPA với các công cụ tích hợp.</li>`, card_info_guide3: "Với Esign, bạn có thể tự do trải nghiệm các ứng dụng tùy biến, phiên bản mod, hoặc thử nghiệm ứng dụng một cách linh hoạt và tiện lợi.",
+card_cert_guide1: "LƯU Ý QUAN TRỌNG: Để cài đặt và sử dụng Esign cùng các chứng chỉ chia sẻ tại đây, bạn bắt buộc phải cài “Cấu Hình Chặn Thu Hồi” (ở bước đầu tiên trong tab Cài Đặt). Nếu không, hầu hết chứng chỉ đã bị thu hồi sẽ khiến việc cài Esign gần như không thể.",
+card_cert_guide2: "Các chứng chỉ này tuy đã bị Apple thu hồi, nhưng vẫn có thể sử dụng được nếu bạn biết cách chặn cơ chế thu hồi chứng chỉ của Apple.",
+card_cert_guide3: "Nếu bạn cài được nhiều Esign hãy giữ lại một cái và xóa những cái khác để dự phòng khi cần cài đặt lại.",
+card_cert_guide4: "Cài được Esign nào, hãy sử dụng chứng chỉ tương ứng để ký app, chẳng hạn như nếu cài được EBeijing1, hãy thêm chứng chỉ Beijing1.esigncert. Bạn có thể tìm thấy file Cert.zip (chứng chỉ) ở cuối tab 4.",
+card_cert_expiry_title: "Ngày hết hạn của các chứng chỉ, khi hết hạn sẽ không dùng được:", card_video_guide1: "Xem video và ảnh để hiểu rõ cách cài đặt và sử dụng:",
+step1_title: "Bước 1: Cài Cấu Hình Chặn Thu Hồi (Bắt Buộc)",
+step1_tt_title: "Tiếp theo: Sau khi nhấn Cho Phép:",
+step1_tt_instruction1: "Vào <strong>Cài đặt > Đã tải về hồ sơ</strong> (nằm ở ngay dưới tên Apple ID của bạn). Nhấn <strong>Cài đặt</strong> (Install) và làm theo các bước để hoàn tất.",
+step1_tt_instruction2: "Thoát Cài Đặt, vào lại <strong>Cài đặt > Cài đặt chung > Quản lý VPN & Thiết bị > DNS</strong> và chọn 1 trong 2 cấu hình để kích hoạt.",
+step2_title: "Bước 2: Cài Đặt Ứng Dụng Esign", step3_title: "Bước 3: Tải Gói Chứng Chỉ", btn_step3_download: "Tải Chứng Chỉ (.esigncert)", step4_title: "Bước 4: Thêm Nguồn App IPA Cho Esign", btn_step4_copy: "Sao Chép Nguồn App", section_title_gallery: "Du Lịch Online", footer_text: "Công Ty TNHH Forever Alone.", copy_alert: "Đã sao chép nguồn App! Dán vào Esign để sử dụng.", }, zh: {
+page_title: "樱花 - Esign 安装器与iOS证书", hero_title: "樱花", hero_subtitle: "由 BINH MINH 创建", nav_esign: "📥 Esign 安装器", 
+nav_revoke: "🛡️ 自生成撤销块配置", nav_ipa_link: "🔗 创建IPA安装链接", nav_sign_app: "🖋️ 在线IPA签名", nav_p12: "🔑 修改P12密码", nav_p12_info: "ℹ️ 编辑 Apple 证书", nav_sign_mobileconfig: "✍️ 签名 Mobileconfig 描述文件", nav_chat_ai: "🧠 聊天AI配置", nav_support: "💬 分享与支持", section_title_esign: "Esign 安装指南", tab_title_info: "📝 关于 Esign", tab_title_cert: "📜 重要提示", tab_title_video: "🖼️ 视频和图片", tab_title_install: "🚀 安装", card_info_guide1: "Esign 是一款功能强大的工具，允许您直接在 iPhone/iPad 上签名和安装应用程序（.ipa 文件），无需电脑或越狱。这是iOS社区完美的侧载解决方案。", card_info_features_title: "主要功能：", card_info_features_list: `<li>使用免费证书为 IPA 文件签名。</li><li>从 App Store 外部侧载应用。</li><li>管理您的证书和 IPA 库。</li><li>使用内置工具修改 IPA 文件。</li>`, card_info_guide3: "有了 Esign，您可以自由、灵活、方便地体验定制应用、修改版应用或测试应用。",
+card_cert_guide1: "重要提示：要安装和使用Esign及此处共享的证书，您必须安装“防撤销描述文件”（在“安装”选项卡的第一个步骤中）。否则，大多数已被吊销的证书将使Esign的安装几乎不可能。",
+card_cert_guide2: "尽管这些证书已被苹果公司吊销，但如果您知道如何阻止苹果的证书吊销机制，它们仍然可以使用。",
+card_cert_guide3: "如果您可以安装多个Esign版本，请保留一个并删除其他的，以备需要重新安装时使用。",
+card_cert_guide4: "无论您成功安装了哪个Esign，都请使用相应的证书来签名应用。例如，如果您安装了EBeijing1，就添加Beijing1.esigncert证书。您可以在第4个选项卡的底部找到Cert.zip文件（证书）。",
+card_cert_expiry_title: "证书到期日期 (过期后无法使用):", card_video_guide1: "观看视频和图片以了解如何安装和使用：",
+step1_title: "步骤 1：安装防撤销描述文件 (必需)",
+step1_tt_title: "下一个: 点击“允许”后：",
+step1_tt_instruction1: "进入<strong>“设置”>“已下载的描述文件”</strong>（位于您的Apple ID名称正下方）。点击<strong>“安装”</strong>并按照步骤完成。",
+step1_tt_instruction2: "退出“设置”，然后重新进入<strong>“设置”>“通用”>“VPN 与设备管理”>“DNS”</strong>，并选择两个配置文件中的一个以激活它。",
+step2_title: "步骤 2：安装 Esign 应用程序", step3_title: "步骤 3：下载证书包", btn_step3_download: "下载证书 (.esigncert)", step4_title: "步骤 4：将 IPA 应用源添加到 Esign", btn_step4_copy: "复制应用源", section_title_gallery: "在线云游", footer_text: "永远孤独责任有限公司。", copy_alert: "已复制应用源！请粘贴到 Esign 中使用。", } };
+const langContainer = document.getElementById('lang-switcher-container');
+const languages = ['vi', 'en', 'zh'];
+function switchLanguage(lang) {
+if (!languages.includes(lang)) return;
+document.documentElement.lang = lang;
+localStorage.setItem('language', lang);
+document.querySelectorAll('[data-translate-key]').forEach(el => {
+const key = el.dataset.translateKey;
+if (translations[lang] && translations[lang][key]) {
+if (key.includes('instruction')) {
+el.innerHTML = translations[lang][key];
+} else if (key === 'card_info_features_list') {
+el.innerHTML = translations[lang][key]; } else {
+el.textContent = translations[lang][key]; } } });
+const installButton = document.getElementById('installProfileButton');
+if (installButton) {
+let newHref = 'https://hoaanhdao.netlify.app/script/en.mobileconfig';
+if (lang === 'vi') {
+newHref = 'https://hoaanhdao.netlify.app/script/vn.mobileconfig';
+} else if (lang === 'zh') {
+newHref = 'https://hoaanhdao.netlify.app/script/zh.mobileconfig'; }
+installButton.href = newHref; }
+langContainer.querySelectorAll('.lang-btn').forEach(btn => {
+btn.classList.remove('active');
+if (btn.dataset.lang === lang) {
+btn.classList.add('active'); } }); }
+langContainer.addEventListener('click', (e) => {
+const targetButton = e.target.closest('.lang-btn'); if (targetButton) {
+const lang = targetButton.dataset.lang;
+switchLanguage(lang); } });
+document.addEventListener('DOMContentLoaded', () => {
+const savedLang = localStorage.getItem('language') || 'vi';
+switchLanguage(savedLang);
+const menuToggle = document.querySelector('.menu-toggle');
+const nav = document.querySelector('nav');
+if (menuToggle && nav) {
+menuToggle.addEventListener('click', (event) => {
+event.stopPropagation();
+const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true' || false;
+menuToggle.setAttribute('aria-expanded', !isExpanded);
+nav.classList.toggle('nav-open'); });
+document.addEventListener('click', (event) => {
+if (nav.classList.contains('nav-open') && !menuToggle.contains(event.target) && !nav.contains(event.target)) {
+nav.classList.remove('nav-open');
+menuToggle.setAttribute('aria-expanded', 'false'); } }); }
+const tabContainer = document.querySelector('.tab-container'); if (tabContainer) {
+const tabButtons = tabContainer.querySelector('.tab-buttons');
+const contentPanels = tabContainer.querySelectorAll('.tab-content-panel');
+tabButtons.addEventListener('click', (e) => {
+const clickedButton = e.target.closest('.tab-button');
+if (!clickedButton) return;
+tabButtons.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+clickedButton.classList.add('active');
+contentPanels.forEach(panel => panel.classList.remove('active'));
+const tabNumber = clickedButton.dataset.tab;
+const targetPanel = document.getElementById(`tab-content-${tabNumber}`); if (targetPanel) {
+targetPanel.classList.add('active'); } }); }
+const installProfileButton = document.getElementById('installProfileButton');
+const step1NextSteps = document.getElementById('step1-next-steps');
+if (installProfileButton && step1NextSteps) {
+installProfileButton.addEventListener('click', () => {
+step1NextSteps.style.display = 'block'; }); }
+const galleryImageElements = document.querySelectorAll('.gallery-item img');
+const imageChangeIntervalMs = 3500;
+const fadeEffectDurationMs = 400;
+function getNewRandomImageUrl(currentSrc) {
+let newImageUrl; let attempts = 0;
+const maxAttempts = galleryImageElements.length > 1 ? galleryImageElements.length * 2 : 10;
+const basePicsumUrl = "https://picsum.photos/300/200"; do {
+const cacheBuster = Math.floor(Math.random() * 10000);
+newImageUrl = `${basePicsumUrl}?random=${cacheBuster}`; attempts++;
+} while (newImageUrl === currentSrc && attempts < maxAttempts && galleryImageElements.length > 1);
+return newImageUrl; }
+function changeOneGalleryImage() {
+if (galleryImageElements.length === 0) return;
+const randomIndex = Math.floor(Math.random() * galleryImageElements.length);
+const imgToChange = galleryImageElements[randomIndex];
+const currentSrc = imgToChange.src;
+imgToChange.style.opacity = '0'; setTimeout(() => {
+const newImageUrl = getNewRandomImageUrl(currentSrc);
+const tempImage = new Image();
+tempImage.onload = () => {
+imgToChange.src = newImageUrl;
+imgToChange.style.opacity = '1'; };
+tempImage.onerror = () => {
+console.warn(`Error loading image: ${newImageUrl}. Keeping old image.`);
+imgToChange.style.opacity = '1'; };
+tempImage.src = newImageUrl;
+}, fadeEffectDurationMs); }
+if (galleryImageElements.length > 0) {
+setInterval(changeOneGalleryImage, imageChangeIntervalMs); }
+const animatedElements = document.querySelectorAll('.gallery-item');
+if ('IntersectionObserver' in window) {
+const observerOptions = { root: null,
+rootMargin: '0px', threshold: 0.1 };
+const observerCallback = (entries, observer) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) { let delay = 0;
+let transitionDelays = [];
+const itemsInParent = Array.from(entry.target.parentElement.children).filter(child => child.classList.contains('gallery-item'));
+const itemIndex = itemsInParent.indexOf(entry.target);
+if (itemIndex !== -1) {
+delay = itemIndex * 100; }
+transitionDelays = [`${delay}ms`, `${delay}ms`];
+entry.target.style.transitionDelay = transitionDelays.join(', ');
+entry.target.classList.add('is-visible');
+observer.unobserve(entry.target); } }); };
+const animationObserver = new IntersectionObserver(observerCallback, observerOptions);
+animatedElements.forEach(el => {
+animationObserver.observe(el); }); } else {
+animatedElements.forEach(el => {
+el.classList.add('is-visible'); }); }
+const currentYearSpan = document.getElementById('currentYear');
+if (currentYearSpan) {
+currentYearSpan.textContent = new Date().getFullYear(); } });
+</script>
+
+<script>
+const rawGithubFileUrl = 'https://raw.githubusercontent.com/Nguyenhuyhoan/Config/main/NguonAppEsign.txt';
+const copyButton = document.getElementById('copyAppSourceButton');
+const githubContentStore = document.getElementById('githubContentStore');
+async function initializeApp() {
+copyButton.disabled = true; try {
+const response = await fetch(rawGithubFileUrl);
+if (!response.ok) throw new Error();
+const textContent = await response.text();
+githubContentStore.value = textContent;
+copyButton.disabled = false;
+} catch (err) {githubContentStore.value = '';}}
+copyButton.addEventListener('click', function () {
+const codeToCopy = githubContentStore.value;
+if (!codeToCopy) return; const tempTextarea = document.createElement('textarea');
+tempTextarea.value = codeToCopy;
+tempTextarea.style.position = 'fixed';
+tempTextarea.style.left = '-9999px';
+tempTextarea.style.top = '0px';
+document.body.appendChild(tempTextarea);
+let success = false;try {
+tempTextarea.focus(); tempTextarea.select();
+tempTextarea.setSelectionRange(0, tempTextarea.value.length);
+success = document.execCommand('copy');
+} catch (e) {} finally {
+document.body.removeChild(tempTextarea);}
+if (success) {const currentLang = document.documentElement.lang || 'vi';
+alert(translations[currentLang].copy_alert);}});
+document.addEventListener('DOMContentLoaded', initializeApp);
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {const appContainer = document.getElementById('app-container');
+const messageElement = document.getElementById('message');
+const dataUrl = 'https://hoaanhdao.netlify.app/script/esign.shit';
+fetch(dataUrl) .then(response => {if (!response.ok) {
+throw new Error(`Lỗi khi tải file: ${response.status} ${response.statusText}`);}
+return response.text();})
+.then(text => {const apps = [];
+const blocks = text.trim().split(/\n\s*\n/);
+for (const block of blocks) {
+const lines = block.trim().split('\n');
+if (lines.length >= 2) {
+const name = lines[0].trim();
+const urlLine = lines[1].trim();
+if (urlLine.startsWith('url:')) {
+const url = urlLine.replace('url:', '').trim();
+apps.push({ name: name, url: url });}}}
+if (apps.length === 0) {
+throw new Error('Không tìm thấy ứng dụng nào hoặc định dạng file không đúng.');}
+if (messageElement) {
+messageElement.remove();}
+const appList = document.createElement('div');
+appList.className = 'app-list';
+const colorClasses = ['btn-color-1', 'btn-color-2', 'btn-color-3', 'btn-color-4'];
+apps.forEach((app, index) => {
+const installUrl = `itms-services://?action=download-manifest&url=${app.url}`;
+const listItem = document.createElement('div');
+listItem.className = 'app-item';
+if (apps.length % 2 !== 0 && index === apps.length - 1) {listItem.classList.add('last-odd-item');}
+const installButton = document.createElement('a');
+const colorClass = colorClasses[index % colorClasses.length];
+installButton.className = `btn ${colorClass}`;
+installButton.href = installUrl;
+installButton.textContent = app.name;
+listItem.appendChild(installButton);
+appList.appendChild(listItem);});
+appContainer.replaceWith(appList);})
+.catch(error => { console.error('Chi tiết lỗi:', error); if (appContainer) {
+appContainer.innerHTML = `<p style="color: red; text-align: center;">Quyền năng của bạn vẫn chưa đủ mạnh để phá vỡ phong ấn cổ xưa đang niêm phong Thánh Địa này. Hãy quay lại khi bạn đã sẵn sàng đối mặt với những tri thức và thử thách vượt ngoài tầm hiểu biết của người thường.</p>`;}});});
+</script>
+
+<script>
+const url = 'https://hoaanhdao.netlify.app/script/chungchi.shit';
+fetch(url) .then(response => { if (!response.ok) {
+throw new Error('Lỗi mạng hoặc không tìm thấy file. Status: ' + response.status);} return response.text();
+}) .then(text => {const contentElement = document.getElementById('content');
+const lines = text.split('\n').filter(line => line.trim() !== '');
+const listItems = lines.map(line => `<li>${line.trim()}</li>`).join('');
+contentElement.innerHTML = `<ul style="font-family: Arial, sans-serif; font-size: 16px;">${listItems}</ul>`;}) .catch(error => {
+console.error('Đã xảy ra lỗi khi lấy dữ liệu:', error);
+document.getElementById('content').textContent = 'Quyền năng của bạn vẫn chưa đủ mạnh để phá vỡ phong ấn cổ xưa đang niêm phong Thánh Địa này. Hãy quay lại khi bạn đã sẵn sàng đối mặt với những tri thức và thử thách vượt ngoài tầm hiểu biết của người thường.';});
+</script>
+
+<script>
+const GITHUB_TOKEN = 'unknow';
+const GITHUB_USER = 'Nguyenhuyhoan';
+const GITHUB_REPO = 'Chatt';
+const FILE_PATH = 'truycap';
+const API_URL = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${FILE_PATH}`; const HEADERS = {
+'Authorization': `token ${GITHUB_TOKEN}`,
+'User-Agent': 'Client-Side-Counter',
+'Accept': 'application/vnd.github.v3+json', };
+async function updateCounter() {
+console.log('Bắt đầu cập nhật lượt truy cập...'); try {
+const fileRes = await fetch(API_URL, { headers: HEADERS }); if (!fileRes.ok) {
+if (fileRes.status === 401 || fileRes.status === 403) {
+throw new Error(`Lỗi xác thực GitHub. Token sai hoặc không có quyền.`); }
+if (fileRes.status === 404) {
+throw new Error(`Không tìm thấy file 'truycap' trong repo '${GITHUB_REPO}'.`); }
+throw new Error(`Lỗi API GitHub: ${fileRes.statusText}`); }
+const fileData = await fileRes.json();
+const sha = fileData.sha;
+const content = atob(fileData.content); let stats; try {
+stats = JSON.parse(content); } catch(e) {
+stats = { today: 0, total: 0, last_reset_timestamp: 0 }; }
+const TIMEZONE = 'Asia/Ho_Chi_Minh';
+const now = new Date();
+const vnDateFormatter = new Intl.DateTimeFormat('en-CA', { year: 'numeric',
+month: '2-digit', day: '2-digit',
+timeZone: TIMEZONE });
+const vnDateString = vnDateFormatter.format(now);
+const startOfTodayVN = new Date(`${vnDateString}T00:00:00.000+07:00`);
+const startOfTodayTimestamp = startOfTodayVN.getTime();
+const lastResetTimestamp = stats.last_reset_timestamp || 0;
+if (lastResetTimestamp < startOfTodayTimestamp) { stats.today = 1;
+stats.last_reset_timestamp = now.getTime(); } else {
+stats.today++; } stats.total++;
+stats.last_visit_today = now.getTime();
+stats.last_visit_today_formatted = now.toLocaleString('vi-VN', { dateStyle: 'short',
+timeStyle: 'medium',
+timeZone: TIMEZONE });
+const newContent = btoa(JSON.stringify(stats, null, 2));
+if (newContent !== fileData.content) {
+await fetch(API_URL, {
+method: 'PUT', headers: HEADERS,
+body: JSON.stringify({
+message: `[Auto] Update visitor count`,
+content: newContent, sha: sha, }), });
+console.log('Đã gửi yêu cầu cập nhật lên GitHub.'); } else {
+console.log('Nội dung không đổi, không cần cập nhật.'); } } catch (error) {
+console.error('Lỗi khi cập nhật bộ đếm:', error.message); } }
+document.addEventListener('DOMContentLoaded', () => {
+if (!GITHUB_TOKEN || GITHUB_TOKEN === 'DÁN_TOKEN_CỦA_BẠN_VÀO_ĐÂY') {
+console.error('LỖI CẤU HÌNH: Bạn chưa cung cấp GitHub Personal Access Token trong mã nguồn.'); return; }
+updateCounter(); });
+</script>
+
+</body>
+</html>
