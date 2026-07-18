@@ -1,4 +1,4 @@
-Name: VIETNAM 2
-Link: https://ipaa.pages.dev/ksign/KVIETNAM_2.ipa
-Bundleid: com.alone.vietnam_2
+Name: Aramco
+Link: https://ipaa.pages.dev/ksign/KAramco.ipa
+Bundleid: com.alone.aramco
 
