@@ -26,23 +26,20 @@ jobs:
           ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Install zsign (Tải mã nguồn qua ZIP để tránh lỗi Git)
+      - name: Install zsign (Biên dịch lõi bằng g++)
         run: |
           sudo apt-get update
-          sudo apt-get install -y zip unzip curl libssl-dev build-essential cmake
+          sudo apt-get install -y zip unzip curl libssl-dev build-essential
           
-          # Tải mã nguồn dạng ZIP thay vì dùng git clone
-          wget https://github.com/SignTools/zsign/archive/refs/heads/main.zip -O zsign.zip
+          # Tải mã nguồn gốc nhánh master (Link này sống vĩnh viễn)
+          wget https://github.com/zhlynn/zsign/archive/refs/heads/master.zip -O zsign.zip
           unzip zsign.zip
-          cd zsign-main
+          cd zsign-master
           
-          # Biên dịch
-          mkdir build
-          cd build
-          cmake ..
-          make
+          # Biên dịch trực tiếp bằng g++ (Bỏ qua mọi công cụ rườm rà)
+          g++ *.cpp common/*.cpp openssl/*.cpp -lcrypto -O3 -o zsign
           
-          # Cài đặt
+          # Cài đặt vào hệ thống
           sudo mv zsign /usr/local/bin/
           sudo chmod +x /usr/local/bin/zsign
 
