@@ -1,3 +1,4 @@
+
 name: Ký IPA Tự Động
 on:
   workflow_dispatch:
@@ -7,7 +8,6 @@ on:
         required: true
         default: 'all'
 
-# CẤP QUYỀN GHI CHO GITHUB ACTIONS ĐỂ PUSH FILE
 permissions:
   contents: write
 
@@ -15,7 +15,6 @@ jobs:
   sign-ipa:
     runs-on: macos-latest
     steps:
-      # Nâng cấp lên v4 để hết cảnh báo Node.js 20
       - name: Checkout Code
         uses: actions/checkout@v4
         with:
@@ -44,18 +43,32 @@ jobs:
               return
             fi
 
+            # Lấy tên gốc của chứng chỉ
             PROV_NAME=$(basename "$PROV_FILE" .mobileprovision)
-            PROV_NAME_LOWER=$(echo "$PROV_NAME" | tr '[:upper:]' '[:lower:]')
+            
+            # --- XỬ LÝ BUNDLE ID ---
+            # 1. Chuyển thành chữ thường
+            # 2. Thay dấu cách ' ' thành dấu gạch dưới '_'
+            PROV_NAME_LOWER=$(echo "$PROV_NAME" | tr '[:upper:]' '[:lower:]' | tr ' ' '_')
             NEW_BUNDLE_ID="com.alone.$PROV_NAME_LOWER"
-            OUT_IPA="$OUT_DIR/$PROV_NAME.ipa"
+            
+            # --- XỬ LÝ TÊN FILE IPA ---
+            # Thêm chữ K ở đầu
+            OUT_IPA="$OUT_DIR/K$PROV_NAME.ipa"
             
             echo "Đang ký: $PROV_NAME | BundleID: $NEW_BUNDLE_ID"
             
             zsign -k "$P12_FILE" -p "1" -m "$PROV_FILE" -b "$NEW_BUNDLE_ID" -o "$OUT_IPA" "$IPA_PATH"
             
+            # --- GHI FILE A.TXT ---
             echo "Name: $PROV_NAME" >> "$TXT_FILE"
-            SAFE_IPA_NAME=$(echo "$PROV_NAME" | sed 's/ /%20/g')
-            echo "Link: https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/main/ksign/$SAFE_IPA_NAME.ipa" >> "$TXT_FILE"
+            
+            # Xử lý khoảng trắng thành %20 cho link (Nhớ thêm chữ K vào tên file trên link)
+            SAFE_IPA_NAME=$(echo "K$PROV_NAME" | sed 's/ /%20/g')
+            
+            # Đổi domain sang ipaa.pages.dev
+            echo "Link: https://ipaa.pages.dev/ksign/$SAFE_IPA_NAME.ipa" >> "$TXT_FILE"
+            
             echo "Bundleid: $NEW_BUNDLE_ID" >> "$TXT_FILE"
             echo "" >> "$TXT_FILE"
           }
