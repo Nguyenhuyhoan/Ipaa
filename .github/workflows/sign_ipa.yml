@@ -5,9 +5,12 @@ on:
   workflow_dispatch:
     inputs:
       ipa_file:
-        description: "Tên file IPA cần ký"
+        description: "Chọn IPA gốc: Esign.ipa hoặc Ksign.ipa"
         required: true
-        type: string
+        type: choice
+        options:
+          - Esign.ipa
+          - Ksign.ipa
 
       cert_folder:
         description: "Tên thư mục chứng chỉ hoặc ALL"
@@ -23,9 +26,8 @@ on:
 permissions:
   contents: write
 
-# Tránh nhiều lượt ký cùng push vào main gây xung đột
 concurrency:
-  group: sign-ipa-main
+  group: sign-ipa-config-ipaa
   cancel-in-progress: false
 
 jobs:
@@ -34,17 +36,31 @@ jobs:
 
     steps:
       # ==========================================
-      # 1. CHECKOUT REPOSITORY
+      # 1. CHECKOUT CONFIG
       # ==========================================
-      - name: Checkout Repository
+      - name: Checkout Config Repository
         uses: actions/checkout@v5
         with:
+          repository: Nguyenhuyhoan/Config
           ref: main
-          token: ${{ secrets.GITHUB_TOKEN }}
+          path: config
+          token: ${{ secrets.REPO_TOKEN }}
           fetch-depth: 0
 
       # ==========================================
-      # 2. BIÊN DỊCH VÀ CÀI ĐẶT ZSIGN
+      # 2. CHECKOUT IPAA
+      # ==========================================
+      - name: Checkout Ipaa Repository
+        uses: actions/checkout@v5
+        with:
+          repository: Nguyenhuyhoan/Ipaa
+          ref: main
+          path: ipaa
+          token: ${{ secrets.REPO_TOKEN }}
+          fetch-depth: 0
+
+      # ==========================================
+      # 3. BIÊN DỊCH VÀ CÀI ĐẶT ZSIGN
       # ==========================================
       - name: Install zsign
         shell: bash
@@ -74,10 +90,8 @@ jobs:
           # Xóa file chỉ dành cho Windows
           rm -f third-party/minizip/iowin32.c
 
-          # Tạo thư mục chứa các object C
           mkdir -p build-objects
 
-          # Tự động thêm tất cả thư mục mã nguồn vào include path
           INCLUDE_FLAGS=()
 
           while IFS= read -r -d '' INCLUDE_DIR; do
@@ -118,8 +132,6 @@ jobs:
             exit 1
           fi
 
-          echo "Đang tìm các file C++..."
-
           CPP_FILES=()
 
           while IFS= read -r -d '' CPP_FILE; do
@@ -135,12 +147,6 @@ jobs:
             echo "Không tìm thấy mã nguồn C++ của zsign"
             exit 1
           fi
-
-          echo "Danh sách file C++:"
-
-          for CPP_FILE in "${CPP_FILES[@]}"; do
-            echo "$CPP_FILE"
-          done
 
           echo "Đang biên dịch zsign..."
 
@@ -165,7 +171,7 @@ jobs:
           command -v zsign
 
       # ==========================================
-      # 3. KÝ IPA VÀ CẬP NHẬT a.txt
+      # 4. KÝ IPA VÀ CẬP NHẬT a.txt
       # ==========================================
       - name: Sign IPA and Update a.txt
         shell: bash
@@ -177,48 +183,71 @@ jobs:
           set -euo pipefail
           shopt -s nullglob
 
-          cd ksign
+          WORKSPACE="$GITHUB_WORKSPACE"
+          CONFIG_DIR="$WORKSPACE/config"
+          IPAA_DIR="$WORKSPACE/ipaa"
+          SIGNED_LIST="$WORKSPACE/signed-files.txt"
 
-          echo "IPA được chọn: $IPA_INPUT"
-          echo "Thư mục chứng chỉ: $CERT_FOLDER"
-
-          # Không cho phép truy cập file nằm ngoài thư mục ksign
-          if [ "$IPA_INPUT" != "$(basename "$IPA_INPUT")" ]; then
-            echo "Tên file IPA không hợp lệ: $IPA_INPUT"
-            exit 1
-          fi
+          : > "$SIGNED_LIST"
 
           case "$IPA_INPUT" in
-            *.ipa|*.IPA)
+            Esign.ipa)
+              NAME_PREFIX="E"
+              DESTINATION_DIR="$IPAA_DIR"
+              DESTINATION_RELATIVE="."
+              RAW_BASE_URL="https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/main"
               ;;
+
+            Ksign.ipa)
+              NAME_PREFIX="K"
+              DESTINATION_DIR="$IPAA_DIR/ksign"
+              DESTINATION_RELATIVE="ksign"
+              RAW_BASE_URL="https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/main/ksign"
+              ;;
+
             *)
-              echo "File được chọn không phải IPA: $IPA_INPUT"
+              echo "IPA không hợp lệ: $IPA_INPUT"
+              echo "Chỉ được chọn Esign.ipa hoặc Ksign.ipa"
               exit 1
               ;;
           esac
 
-          IPA_FILE="$IPA_INPUT"
+          mkdir -p "$DESTINATION_DIR"
+
+          cd "$CONFIG_DIR"
+
+          IPA_FILE="$CONFIG_DIR/$IPA_INPUT"
+
+          echo "========================================"
+          echo "IPA được chọn: $IPA_INPUT"
+          echo "IPA nguồn: $IPA_FILE"
+          echo "Thư mục chứng chỉ: $CERT_FOLDER"
+          echo "Tiền tố Name: $NAME_PREFIX"
+          echo "Nơi lưu IPA: $DESTINATION_DIR"
+          echo "========================================"
 
           if [ ! -f "$IPA_FILE" ]; then
-            echo "Không tìm thấy file IPA: ksign/$IPA_FILE"
+            echo "Không tìm thấy IPA nguồn trong Config:"
+            echo "$IPA_FILE"
             exit 1
           fi
 
-          touch a.txt
+          # a.txt nằm ở thư mục gốc của repository Config
+          touch "$CONFIG_DIR/a.txt"
 
           # Lấy danh sách thư mục chứng chỉ
           if [ "$CERT_FOLDER" = "ALL" ]; then
-            DIRS=(chungchi/*/)
+            DIRS=("$CONFIG_DIR"/chungchi/*/)
           else
-            # Ngăn input đường dẫn không an toàn
             if [[ "$CERT_FOLDER" == *"/"* ]] ||
+               [[ "$CERT_FOLDER" == *"\\"* ]] ||
                [ "$CERT_FOLDER" = "." ] ||
                [ "$CERT_FOLDER" = ".." ]; then
               echo "Tên thư mục chứng chỉ không hợp lệ"
               exit 1
             fi
 
-            DIRS=("chungchi/$CERT_FOLDER/")
+            DIRS=("$CONFIG_DIR/chungchi/$CERT_FOLDER/")
           fi
 
           if [ "${#DIRS[@]}" -eq 0 ]; then
@@ -250,7 +279,6 @@ jobs:
               continue
             fi
 
-            # Dùng file P12 đầu tiên trong thư mục
             P12_FILE="${P12_FILES[0]}"
 
             echo "Sử dụng P12: $P12_FILE"
@@ -258,32 +286,64 @@ jobs:
             for PROV in "${PROV_FILES[@]}"; do
               PROV_BASENAME="$(basename "$PROV" .mobileprovision)"
 
-              # Chuyển thành chữ thường và chuẩn hóa tên file
-              PROV_NAME_LOWER="$(
+              # Tên dùng cho file IPA và Bundle ID:
+              # - Chuyển thành chữ thường
+              # - Khoảng trắng và ký tự đặc biệt thành dấu _
+              # - Không dùng dấu -
+              NORMALIZED_NAME="$(
                 printf '%s' "$PROV_BASENAME" |
                 tr '[:upper:]' '[:lower:]' |
                 sed -E \
-                  -e 's/[^a-z0-9-]+/-/g' \
-                  -e 's/^-+//' \
-                  -e 's/-+$//'
+                  -e 's/[^a-z0-9]+/_/g' \
+                  -e 's/^_+//' \
+                  -e 's/_+$//' \
+                  -e 's/_+/_/g'
               )"
 
-              if [ -z "$PROV_NAME_LOWER" ]; then
+              if [ -z "$NORMALIZED_NAME" ]; then
                 echo "Tên mobileprovision không hợp lệ: $PROV"
                 continue
               fi
 
-              BUNDLE_ID="com.alone.${PROV_NAME_LOWER}"
-              OUT_IPA="${PROV_NAME_LOWER}.ipa"
+              OUT_IPA="${NORMALIZED_NAME}.ipa"
+              BUNDLE_ID="com.alone.${NORMALIZED_NAME}"
+              OUTPUT_PATH="$DESTINATION_DIR/$OUT_IPA"
 
-              TEMP_IPA=".zsign-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${PROV_NAME_LOWER}.ipa"
+              TEMP_IPA="$CONFIG_DIR/.zsign-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${NORMALIZED_NAME}.ipa"
+
+              # Name hiển thị:
+              # Vietnam 1.mobileprovision -> KVietnam 1 hoặc EVietnam 1
+              DISPLAY_BASE="$(
+                PROV_NAME="$PROV_BASENAME" python3 <<'PY'
+          import os
+          import re
+
+          name = os.environ["PROV_NAME"]
+
+          # Trong Name, dấu _ và - được hiển thị thành khoảng trắng.
+          name = re.sub(r"[_-]+", " ", name)
+          name = re.sub(r"\s+", " ", name).strip()
+
+          # Viết hoa ký tự đầu, giữ nguyên các ký tự còn lại.
+          if name:
+              name = name[0].upper() + name[1:]
+
+          print(name)
+          PY
+              )"
+
+              DISPLAY_NAME="${NAME_PREFIX}${DISPLAY_BASE}"
+              LINK="${RAW_BASE_URL}/${OUT_IPA}"
 
               echo "----------------------------------------"
               echo "IPA nguồn: $IPA_FILE"
               echo "P12: $P12_FILE"
               echo "Provision: $PROV"
+              echo "Tên gốc provision: $PROV_BASENAME"
+              echo "Name: $DISPLAY_NAME"
               echo "Bundle ID: $BUNDLE_ID"
-              echo "IPA đầu ra: $OUT_IPA"
+              echo "IPA đầu ra: $OUTPUT_PATH"
+              echo "Link: $LINK"
 
               rm -f "$TEMP_IPA"
 
@@ -300,22 +360,29 @@ jobs:
                 exit 1
               fi
 
-              # Chỉ thay file chính thức sau khi ký thành công
-              mv -f "$TEMP_IPA" "$OUT_IPA"
+              # Chỉ thay IPA chính thức khi ký thành công
+              mv -f "$TEMP_IPA" "$OUTPUT_PATH"
 
-              LINK="https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/main/ksign/$OUT_IPA"
+              if [ ! -s "$OUTPUT_PATH" ]; then
+                echo "Không thể đưa IPA vào repository Ipaa"
+                exit 1
+              fi
 
-              # Cập nhật a.txt:
-              #
-              # Link: URL
-              # Name: vietnam 1
-              # Bundleid: com.alone.vietnam-1
-              #
-              # Dấu gạch ngang trong Name sẽ được thay bằng dấu cách.
-              # Tự chuyển dữ liệu định dạng cũ sang định dạng mới.
-              LINK="$LINK" \
-              OUT_IPA="$OUT_IPA" \
-              BUNDLE_ID="$BUNDLE_ID" \
+              # Lưu đường dẫn tương đối để commit repository Ipaa
+              if [ "$DESTINATION_RELATIVE" = "." ]; then
+                printf '%s\n' "$OUT_IPA" >> "$SIGNED_LIST"
+              else
+                printf '%s\n' \
+                  "$DESTINATION_RELATIVE/$OUT_IPA" \
+                  >> "$SIGNED_LIST"
+              fi
+
+              # Cập nhật và tự chuyển dữ liệu cũ trong a.txt
+              CURRENT_LINK="$LINK" \
+              CURRENT_IPA="$OUT_IPA" \
+              CURRENT_BUNDLE_ID="$BUNDLE_ID" \
+              CURRENT_DISPLAY_NAME="$DISPLAY_NAME" \
+              CURRENT_PREFIX="$NAME_PREFIX" \
               python3 <<'PY'
           import os
           import re
@@ -324,32 +391,116 @@ jobs:
 
           file_path = Path("a.txt")
 
-          current_link = os.environ["LINK"]
-          current_ipa = os.environ["OUT_IPA"]
-          current_bundle_id = os.environ["BUNDLE_ID"]
-
-          def display_name(ipa_name):
-              """
-              Chuyển vietnam-1.ipa thành vietnam 1.
-              """
-              name = Path(ipa_name).stem
-              name = name.replace("-", " ")
-              name = re.sub(r"\s+", " ", name)
-              return name.strip()
+          current_link = os.environ["CURRENT_LINK"]
+          current_ipa = os.environ["CURRENT_IPA"]
+          current_bundle_id = os.environ["CURRENT_BUNDLE_ID"]
+          current_display_name = os.environ["CURRENT_DISPLAY_NAME"]
+          current_prefix = os.environ["CURRENT_PREFIX"]
 
           def ipa_from_link(link):
-              """
-              Lấy tên file IPA từ URL.
-              """
               try:
                   path = unquote(urlparse(link).path)
                   return Path(path).name
               except Exception:
                   return ""
 
-          # Key là tên file IPA thật, ví dụ vietnam-1.ipa.
-          # Nhờ vậy ký lại cùng file sẽ cập nhật thay vì tạo mục trùng.
+          def normalize_stem(value):
+              """
+              vietnam-1, vietnam 1 hoặc Vietnam_1
+              đều được chuyển thành vietnam_1.
+              """
+              value = Path(value).stem
+              value = value.lower()
+              value = re.sub(r"[^a-z0-9]+", "_", value)
+              value = re.sub(r"_+", "_", value)
+              return value.strip("_")
+
+          def repository_type(link):
+              """
+              IPA trong /ksign/ dùng tiền tố K.
+              IPA ở thư mục gốc Ipaa dùng tiền tố E.
+              """
+              try:
+                  path = unquote(urlparse(link).path)
+              except Exception:
+                  path = link
+
+              if "/ksign/" in path.lower():
+                  return "K"
+
+              return "E"
+
+          def make_link(prefix, ipa_name):
+              if prefix == "K":
+                  return (
+                      "https://raw.githubusercontent.com/"
+                      "Nguyenhuyhoan/Ipaa/main/ksign/"
+                      f"{ipa_name}"
+                  )
+
+              return (
+                  "https://raw.githubusercontent.com/"
+                  "Nguyenhuyhoan/Ipaa/main/"
+                  f"{ipa_name}"
+              )
+
+          def make_display_name(old_name, normalized_stem, prefix):
+              """
+              - Loại bỏ E/K cũ để tránh thành KKVietnam.
+              - Đổi _ hoặc - thành khoảng trắng.
+              - Viết hoa ký tự đầu.
+              - Thêm E hoặc K ở trước.
+              """
+              name = (old_name or "").strip()
+
+              if name.startswith(prefix) and len(name) > 1:
+                  name = name[1:].strip()
+
+              if not name:
+                  name = normalized_stem
+
+              name = re.sub(r"[_-]+", " ", name)
+              name = re.sub(r"\s+", " ", name).strip()
+
+              if name:
+                  name = name[0].upper() + name[1:]
+
+              return prefix + name
+
+          # Key gồm loại E/K và tên IPA để hai thư mục không đè nhau.
           records = {}
+
+          def add_record(link, old_name="", old_bundle_id=""):
+              if not link:
+                  return
+
+              old_ipa = ipa_from_link(link)
+
+              if not old_ipa and old_name:
+                  old_ipa = old_name + ".ipa"
+
+              normalized_stem = normalize_stem(old_ipa)
+
+              if not normalized_stem:
+                  return
+
+              prefix = repository_type(link)
+              ipa_name = f"{normalized_stem}.ipa"
+              bundle_id = f"com.alone.{normalized_stem}"
+              display_name = make_display_name(
+                  old_name,
+                  normalized_stem,
+                  prefix
+              )
+
+              canonical_link = make_link(prefix, ipa_name)
+              key = f"{prefix}/{ipa_name}"
+
+              records[key] = {
+                  "link": canonical_link,
+                  "name": display_name,
+                  "bundle_id": bundle_id,
+              }
 
           if file_path.exists():
               lines = file_path.read_text(
@@ -368,7 +519,7 @@ jobs:
                   index += 1
                   continue
 
-              # Đọc định dạng mới:
+              # Định dạng:
               #
               # Link: ...
               # Name: ...
@@ -376,7 +527,7 @@ jobs:
               if line.startswith("Link:"):
                   link = line[len("Link:"):].strip()
                   old_name = ""
-                  bundle_id = ""
+                  old_bundle_id = ""
 
                   if index + 1 < len(lines):
                       next_line = lines[index + 1].strip()
@@ -389,26 +540,17 @@ jobs:
                       next_line = lines[index + 1].strip()
 
                       if next_line.startswith("Bundleid:"):
-                          bundle_id = next_line[len("Bundleid:"):].strip()
+                          old_bundle_id = next_line[
+                              len("Bundleid:"):
+                          ].strip()
                           index += 1
 
-                  ipa_name = ipa_from_link(link)
-
-                  if not ipa_name and old_name:
-                      ipa_name = old_name.replace(" ", "-") + ".ipa"
-
-                  if link and ipa_name and bundle_id:
-                      records[ipa_name] = {
-                          "link": link,
-                          "ipa_name": ipa_name,
-                          "bundle_id": bundle_id
-                      }
+                  add_record(link, old_name, old_bundle_id)
 
                   index += 1
                   continue
 
-              # Đọc định dạng cũ:
-              #
+              # Hỗ trợ định dạng cũ:
               # URL - vietnam-1.ipa - com.alone.vietnam-1
               old_format = re.match(
                   r"^(https?://.+?)\s+-\s+(.+?\.ipa)\s+-\s+(\S+)$",
@@ -419,35 +561,44 @@ jobs:
               if old_format:
                   link = old_format.group(1).strip()
                   ipa_name = old_format.group(2).strip()
-                  bundle_id = old_format.group(3).strip()
+                  old_bundle_id = old_format.group(3).strip()
 
-                  records[ipa_name] = {
-                      "link": link,
-                      "ipa_name": ipa_name,
-                      "bundle_id": bundle_id
-                  }
+                  prefix = repository_type(link)
+                  normalized_stem = normalize_stem(ipa_name)
+
+                  if normalized_stem:
+                      canonical_ipa = f"{normalized_stem}.ipa"
+                      canonical_link = make_link(
+                          prefix,
+                          canonical_ipa
+                      )
+
+                      add_record(
+                          canonical_link,
+                          normalized_stem.replace("_", " "),
+                          old_bundle_id
+                      )
 
               index += 1
 
-          # Thêm mới hoặc cập nhật IPA hiện tại
-          records[current_ipa] = {
+          # Thêm mới hoặc cập nhật IPA vừa ký
+          current_key = f"{current_prefix}/{current_ipa}"
+
+          records[current_key] = {
               "link": current_link,
-              "ipa_name": current_ipa,
-              "bundle_id": current_bundle_id
+              "name": current_display_name,
+              "bundle_id": current_bundle_id,
           }
 
           blocks = []
 
           for record in records.values():
-              name = display_name(record["ipa_name"])
-
               blocks.append(
                   f"Link: {record['link']}\n"
-                  f"Name: {name}\n"
+                  f"Name: {record['name']}\n"
                   f"Bundleid: {record['bundle_id']}"
               )
 
-          # Tạo một dòng trống giữa mỗi IPA
           content = "\n\n".join(blocks)
 
           if content:
@@ -458,7 +609,7 @@ jobs:
 
               SIGNED_COUNT=$((SIGNED_COUNT + 1))
 
-              echo "Đã ký thành công: $OUT_IPA"
+              echo "Đã ký thành công: $OUTPUT_PATH"
             done
           done
 
@@ -467,38 +618,87 @@ jobs:
             exit 1
           fi
 
+          # Loại bỏ đường dẫn bị trùng
+          sort -u "$SIGNED_LIST" -o "$SIGNED_LIST"
+
           echo "========================================"
-          echo "Tổng số IPA đã ký thành công: $SIGNED_COUNT"
+          echo "Tổng số IPA đã ký: $SIGNED_COUNT"
 
-          echo "Nội dung a.txt:"
-          cat a.txt
+          echo "Danh sách IPA sẽ push lên Ipaa:"
+          cat "$SIGNED_LIST"
+
+          echo "========================================"
+          echo "Nội dung Config/a.txt:"
+          cat "$CONFIG_DIR/a.txt"
 
       # ==========================================
-      # 4. COMMIT VÀ PUSH KẾT QUẢ
+      # 5. COMMIT VÀ PUSH IPA VÀO IPAA
       # ==========================================
-      - name: Commit and Push Changes
+      - name: Commit and Push IPA to Ipaa
         shell: bash
         run: |
           set -euo pipefail
-          shopt -s nullglob
+
+          cd "$GITHUB_WORKSPACE/ipaa"
 
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add -- ksign/a.txt
+          SIGNED_LIST="$GITHUB_WORKSPACE/signed-files.txt"
 
-          IPA_FILES=(ksign/*.ipa)
-
-          if [ "${#IPA_FILES[@]}" -gt 0 ]; then
-            git add -- "${IPA_FILES[@]}"
+          if [ ! -s "$SIGNED_LIST" ]; then
+            echo "Không có danh sách IPA để commit"
+            exit 1
           fi
 
+          while IFS= read -r IPA_PATH; do
+            if [ -z "$IPA_PATH" ]; then
+              continue
+            fi
+
+            if [ ! -f "$IPA_PATH" ]; then
+              echo "Không tìm thấy IPA đầu ra: $IPA_PATH"
+              exit 1
+            fi
+
+            git add -- "$IPA_PATH"
+          done < "$SIGNED_LIST"
+
           if git diff --cached --quiet; then
-            echo "Không có thay đổi để commit"
+            echo "Repository Ipaa không có thay đổi"
             exit 0
           fi
 
-          git commit -m "Auto signed IPA and updated ksign/a.txt"
+          git commit -m \
+            "Auto signed ${{ inputs.ipa_file }} IPA"
+
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      # ==========================================
+      # 6. COMMIT VÀ PUSH a.txt VÀO CONFIG
+      # ==========================================
+      - name: Commit and Push a.txt to Config
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          cd "$GITHUB_WORKSPACE/config"
+
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -- a.txt
+
+          if git diff --cached --quiet; then
+            echo "Config/a.txt không có thay đổi"
+            exit 0
+          fi
+
+          git commit -m \
+            "Update a.txt for ${{ inputs.ipa_file }}"
 
           git pull --rebase origin main
           git push origin HEAD:main
