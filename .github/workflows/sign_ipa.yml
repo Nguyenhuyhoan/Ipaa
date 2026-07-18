@@ -1,4 +1,5 @@
 
+
 name: Sign IPA Web Trigger
 
 on:
@@ -25,24 +26,28 @@ jobs:
           ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Install zsign (Biên dịch lõi bằng g++)
+      - name: Install zsign (Biên dịch chuẩn xác 100%)
         run: |
           sudo apt-get update
-          # Cài đặt thêm zlib1g-dev để hỗ trợ nén zip
-          sudo apt-get install -y zip unzip curl libssl-dev zlib1g-dev build-essential
+          sudo apt-get install -y zip unzip curl libssl-dev build-essential
           
           # Tải mã nguồn gốc
           wget https://github.com/zhlynn/zsign/archive/refs/heads/master.zip -O zsign.zip
           unzip zsign.zip
           
-          # CHÚ Ý: Phải chui vào thư mục 'src' vì tác giả đã chuyển code vào đây
+          # Vào thư mục chứa code
           cd zsign-master/src
           
           # Bật tính năng bỏ qua lỗi nếu thư mục trống
           shopt -s nullglob
           
-          # Biên dịch toàn bộ code C++ thành file chạy zsign
-          g++ *.cpp common/*.cpp macho/*.cpp openssl/*.cpp -lcrypto -lz -O3 -o zsign
+          # Bước 1: Biên dịch các file C (zlib và minizip) thành file trung gian (.o)
+          # -I. giúp trình biên dịch tìm thấy các file .h
+          # -w giúp ẩn các cảnh báo (warning) để log sạch sẽ
+          gcc -c -I. -w -O3 third-party/minizip/*.c third-party/zlib/*.c
+          
+          # Bước 2: Biên dịch các file C++ và liên kết với các file .o ở trên để tạo ra zsign
+          g++ -I. -w -O3 *.cpp common/*.cpp macho/*.cpp openssl/*.cpp *.o -lcrypto -o zsign
           
           # Cài đặt vào hệ thống
           sudo mv zsign /usr/local/bin/
