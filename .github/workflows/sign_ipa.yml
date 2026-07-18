@@ -1,4 +1,3 @@
-
 name: Ký IPA Tự Động
 on:
   workflow_dispatch:
@@ -8,12 +7,17 @@ on:
         required: true
         default: 'all'
 
+# CẤP QUYỀN GHI CHO GITHUB ACTIONS ĐỂ PUSH FILE
+permissions:
+  contents: write
+
 jobs:
   sign-ipa:
     runs-on: macos-latest
     steps:
+      # Nâng cấp lên v4 để hết cảnh báo Node.js 20
       - name: Checkout Code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -26,15 +30,12 @@ jobs:
           OUT_DIR="ksign"
           TXT_FILE="$OUT_DIR/a.txt"
           
-          # Xóa a.txt cũ nếu có để tạo mới
           rm -f "$TXT_FILE"
           touch "$TXT_FILE"
 
-          # Hàm xử lý ký 1 chứng chỉ
           sign_single_cert() {
             FOLDER_PATH="$1"
             
-            # Tìm file p12 và mobileprovision (hỗ trợ tên có dấu cách)
             P12_FILE=$(find "$FOLDER_PATH" -name "*.p12" | head -n 1)
             PROV_FILE=$(find "$FOLDER_PATH" -name "*.mobileprovision" | head -n 1)
             
@@ -43,24 +44,16 @@ jobs:
               return
             fi
 
-            # Lấy tên file mobileprovision (giữ nguyên hoa/thường)
             PROV_NAME=$(basename "$PROV_FILE" .mobileprovision)
-            
-            # Tạo Bundle ID (chuyển tên thành chữ thường)
             PROV_NAME_LOWER=$(echo "$PROV_NAME" | tr '[:upper:]' '[:lower:]')
             NEW_BUNDLE_ID="com.alone.$PROV_NAME_LOWER"
-            
-            # Tên file IPA đầu ra
             OUT_IPA="$OUT_DIR/$PROV_NAME.ipa"
             
             echo "Đang ký: $PROV_NAME | BundleID: $NEW_BUNDLE_ID"
             
-            # Dùng zsign để ký (Mật khẩu p12 đang để là 1)
             zsign -k "$P12_FILE" -p "1" -m "$PROV_FILE" -b "$NEW_BUNDLE_ID" -o "$OUT_IPA" "$IPA_PATH"
             
-            # Ghi thông tin vào a.txt
             echo "Name: $PROV_NAME" >> "$TXT_FILE"
-            # Thay khoảng trắng thành %20 cho link tải
             SAFE_IPA_NAME=$(echo "$PROV_NAME" | sed 's/ /%20/g')
             echo "Link: https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/main/ksign/$SAFE_IPA_NAME.ipa" >> "$TXT_FILE"
             echo "Bundleid: $NEW_BUNDLE_ID" >> "$TXT_FILE"
@@ -68,14 +61,11 @@ jobs:
           }
 
           if [ "${{ github.event.inputs.cert_folder }}" == "all" ]; then
-            # Lặp qua tất cả thư mục trong ksign/chungchi/
             for d in ksign/chungchi/*/ ; do
-              # Xóa dấu / ở cuối đường dẫn
               d=${d%/}
               sign_single_cert "$d"
             done
           else
-            # Ký 1 thư mục cụ thể
             sign_single_cert "ksign/chungchi/${{ github.event.inputs.cert_folder }}"
           fi
 
