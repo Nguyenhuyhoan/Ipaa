@@ -1,5 +1,4 @@
 
-
 name: Sign IPA Web Trigger
 
 on:
@@ -29,15 +28,21 @@ jobs:
       - name: Install zsign (Biên dịch lõi bằng g++)
         run: |
           sudo apt-get update
-          sudo apt-get install -y zip unzip curl libssl-dev build-essential
+          # Cài đặt thêm zlib1g-dev để hỗ trợ nén zip
+          sudo apt-get install -y zip unzip curl libssl-dev zlib1g-dev build-essential
           
-          # Tải mã nguồn gốc nhánh master (Link này sống vĩnh viễn)
+          # Tải mã nguồn gốc
           wget https://github.com/zhlynn/zsign/archive/refs/heads/master.zip -O zsign.zip
           unzip zsign.zip
-          cd zsign-master
           
-          # Biên dịch trực tiếp bằng g++ (Bỏ qua mọi công cụ rườm rà)
-          g++ *.cpp common/*.cpp openssl/*.cpp -lcrypto -O3 -o zsign
+          # CHÚ Ý: Phải chui vào thư mục 'src' vì tác giả đã chuyển code vào đây
+          cd zsign-master/src
+          
+          # Bật tính năng bỏ qua lỗi nếu thư mục trống
+          shopt -s nullglob
+          
+          # Biên dịch toàn bộ code C++ thành file chạy zsign
+          g++ *.cpp common/*.cpp macho/*.cpp openssl/*.cpp -lcrypto -lz -O3 -o zsign
           
           # Cài đặt vào hệ thống
           sudo mv zsign /usr/local/bin/
@@ -45,14 +50,14 @@ jobs:
 
       - name: Sign IPA and Update a.txt
         run: |
-          # Di chuyển vào thư mục ksign
+          # Di chuyển vào thư mục ksign của bạn
           cd ksign
           
           IPA_FILE="${{ github.event.inputs.ipa_file }}"
           CERT_FOLDER="${{ github.event.inputs.cert_folder }}"
           P12_PASS="${{ github.event.inputs.p12_password }}"
           
-          # Đảm bảo file a.txt tồn tại trong thư mục ksign
+          # Đảm bảo file a.txt tồn tại
           touch a.txt
 
           if [ "$CERT_FOLDER" == "ALL" ]; then
@@ -75,10 +80,10 @@ jobs:
 
               echo "Đang ký $OUT_IPA với BundleID: $BUNDLE_ID"
               
-              # Chạy zsign (lưu ý: đang ở trong thư mục ksign)
+              # Chạy zsign để ký IPA
               zsign -k "$P12_FILE" -p "$P12_PASS" -m "$PROV" -b "$BUNDLE_ID" -o "$OUT_IPA" "$IPA_FILE"
 
-              # Ghi vào file a.txt (Link - Tên IPA - BundleID)
+              # Ghi vào file a.txt
               LINK="https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/main/ksign/$OUT_IPA"
               echo "$LINK - $OUT_IPA - $BUNDLE_ID" >> a.txt
             done
