@@ -1,3 +1,5 @@
 Hjj
 https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/main/ksign/vietnam-airlines-jsc.ipa - vietnam-airlines-jsc.ipa - com.alone.vietnam-airlines-jsc
 https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/main/ksign/vietnam.ipa - vietnam.ipa - com.alone.vietnam
+https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/main/ksign/vietnam-1.ipa - vietnam-1.ipa - com.alone.vietnam-1
+https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/main/ksign/vietnam-2.ipa - vietnam-2.ipa - com.alone.vietnam-2
