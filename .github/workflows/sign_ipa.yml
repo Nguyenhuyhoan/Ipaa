@@ -18,7 +18,7 @@ on:
 
 jobs:
   sign:
-    runs-on: ubuntu-22.04 # Dùng bản 22.04 để biên dịch mượt mà, không bị lỗi OpenSSL
+    runs-on: ubuntu-22.04
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v3
@@ -32,7 +32,8 @@ jobs:
           sudo apt-get install -y zip unzip curl libssl-dev build-essential cmake
           git clone https://github.com/zhlynn/zsign.git
           cd zsign
-          mkdir build
+          rm -rf build   # Xóa thư mục build cũ (nếu có) để tránh lỗi
+          mkdir build    # Tạo thư mục build mới
           cd build
           cmake ..
           make
