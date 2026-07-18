@@ -1,4 +1,4 @@
 Name: VIETNAM 2
-Link: https://ipaa.pages.dev/ksign/KVIETNAM%202.ipa
+Link: https://ipaa.pages.dev/ksign/KVIETNAM_2.ipa
 Bundleid: com.alone.vietnam_2
 
