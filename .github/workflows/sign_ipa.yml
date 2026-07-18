@@ -23,7 +23,7 @@ on:
 permissions:
   contents: write
 
-# Tránh nhiều lượt ký cùng lúc gây xung đột khi push
+# Không cho nhiều lượt ký chạy đồng thời để tránh xung đột khi push
 concurrency:
   group: sign-ipa-main
   cancel-in-progress: false
@@ -33,6 +33,9 @@ jobs:
     runs-on: ubuntu-22.04
 
     steps:
+      # ==========================================
+      # 1. TẢI REPOSITORY
+      # ==========================================
       - name: Checkout Repository
         uses: actions/checkout@v5
         with:
@@ -40,19 +43,25 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
 
+      # ==========================================
+      # 2. BIÊN DỊCH VÀ CÀI ĐẶT ZSIGN
+      # ==========================================
       - name: Install zsign
         shell: bash
         run: |
           set -euo pipefail
 
           sudo apt-get update
+
           sudo apt-get install -y \
             wget \
-            zip \
             unzip \
+            zip \
             curl \
-            libssl-dev \
-            build-essential
+            build-essential \
+            libssl-dev
+
+          echo "Đang tải mã nguồn zsign..."
 
           wget \
             https://github.com/zhlynn/zsign/archive/refs/heads/master.zip \
@@ -61,43 +70,106 @@ jobs:
           unzip -q zsign.zip
           cd zsign-master/src
 
-          # File này chỉ dành cho Windows
+          echo "Cấu trúc thư mục mã nguồn:"
+          find . -maxdepth 3 -type f | sort
+
+          # Xóa file chỉ dành cho Windows
           rm -f third-party/minizip/iowin32.c
 
-          # Biên dịch thư viện C
-          gcc \
-            -c \
-            -I./third-party/zlib \
-            -I./third-party/minizip \
-            -w \
-            -O3 \
-            third-party/minizip/*.c \
-            third-party/zlib/*.c
+          # Tạo thư mục chứa các object C
+          mkdir -p build-objects
 
-          # Biên dịch zsign.
-          # Các thư mục common, macho và openssl nằm bên trong src.
+          # Tự động lấy tất cả thư mục để thêm vào include path
+          INCLUDE_FLAGS=()
+
+          while IFS= read -r -d '' INCLUDE_DIR; do
+            INCLUDE_FLAGS+=("-I${INCLUDE_DIR}")
+          done < <(find . -type d -print0)
+
+          echo "Đang biên dịch zlib và minizip..."
+
+          C_COUNT=0
+
+          while IFS= read -r -d '' C_FILE; do
+            C_COUNT=$((C_COUNT + 1))
+
+            # Chuyển đường dẫn thành tên object duy nhất
+            OBJECT_NAME="$(
+              printf '%s' "$C_FILE" |
+              sed 's#^\./##; s#[/.]#_#g'
+            ).o"
+
+            echo "Biên dịch C: $C_FILE"
+
+            gcc \
+              -c \
+              -w \
+              -O3 \
+              "${INCLUDE_FLAGS[@]}" \
+              "$C_FILE" \
+              -o "build-objects/$OBJECT_NAME"
+          done < <(
+            find third-party \
+              -type f \
+              -name '*.c' \
+              ! -name 'iowin32.c' \
+              -print0
+          )
+
+          if [ "$C_COUNT" -eq 0 ]; then
+            echo "Không tìm thấy mã nguồn C của zlib/minizip"
+            exit 1
+          fi
+
+          echo "Đang tìm các file C++..."
+
+          CPP_FILES=()
+
+          while IFS= read -r -d '' CPP_FILE; do
+            CPP_FILES+=("$CPP_FILE")
+          done < <(
+            find . \
+              -type f \
+              -name '*.cpp' \
+              -print0
+          )
+
+          if [ "${#CPP_FILES[@]}" -eq 0 ]; then
+            echo "Không tìm thấy file C++ của zsign"
+            exit 1
+          fi
+
+          echo "Các file C++ sẽ được biên dịch:"
+
+          for CPP_FILE in "${CPP_FILES[@]}"; do
+            echo "$CPP_FILE"
+          done
+
+          echo "Đang liên kết chương trình zsign..."
+
           g++ \
-            -I. \
-            -I./common \
-            -I./macho \
-            -I./openssl \
-            -I./third-party/minizip \
-            -I./third-party/zlib \
             -w \
             -O3 \
-            ./*.cpp \
-            common/*.cpp \
-            macho/*.cpp \
-            openssl/*.cpp \
-            ./*.o \
+            "${INCLUDE_FLAGS[@]}" \
+            "${CPP_FILES[@]}" \
+            build-objects/*.o \
             -lcrypto \
+            -pthread \
             -o zsign
+
+          if [ ! -f zsign ]; then
+            echo "Không tạo được file thực thi zsign"
+            exit 1
+          fi
 
           sudo install -m 0755 zsign /usr/local/bin/zsign
 
-          echo "Đã cài đặt zsign:"
+          echo "Đã cài đặt zsign tại:"
           command -v zsign
 
+      # ==========================================
+      # 3. KÝ IPA
+      # ==========================================
       - name: Sign IPA and Update a.txt
         shell: bash
         env:
@@ -110,25 +182,42 @@ jobs:
 
           cd ksign
 
-          # Không cho phép input đi ra ngoài thư mục ksign
+          echo "IPA được chọn: $IPA_INPUT"
+          echo "Thư mục chứng chỉ: $CERT_FOLDER"
+
+          # Không cho phép truy cập file ngoài thư mục ksign
           if [ "$IPA_INPUT" != "$(basename "$IPA_INPUT")" ]; then
-            echo "Tên IPA không hợp lệ: $IPA_INPUT"
+            echo "Tên file IPA không hợp lệ: $IPA_INPUT"
             exit 1
           fi
+
+          case "$IPA_INPUT" in
+            *.ipa|*.IPA)
+              ;;
+            *)
+              echo "File được chọn không phải là IPA: $IPA_INPUT"
+              exit 1
+              ;;
+          esac
 
           IPA_FILE="$IPA_INPUT"
 
           if [ ! -f "$IPA_FILE" ]; then
-            echo "Không tìm thấy file: ksign/$IPA_FILE"
+            echo "Không tìm thấy file IPA: ksign/$IPA_FILE"
             exit 1
           fi
 
+          # Đảm bảo a.txt tồn tại
           touch a.txt
 
+          # Lấy danh sách thư mục chứng chỉ
           if [ "$CERT_FOLDER" = "ALL" ]; then
             DIRS=(chungchi/*/)
           else
-            if [ "$CERT_FOLDER" != "$(basename "$CERT_FOLDER")" ]; then
+            # Chặn đường dẫn không an toàn
+            if [[ "$CERT_FOLDER" == *"/"* ]] ||
+               [ "$CERT_FOLDER" = "." ] ||
+               [ "$CERT_FOLDER" = ".." ]; then
               echo "Tên thư mục chứng chỉ không hợp lệ"
               exit 1
             fi
@@ -144,8 +233,11 @@ jobs:
           SIGNED_COUNT=0
 
           for DIR in "${DIRS[@]}"; do
+            echo "========================================"
+            echo "Đang kiểm tra thư mục: $DIR"
+
             if [ ! -d "$DIR" ]; then
-              echo "Không tồn tại thư mục: $DIR"
+              echo "Thư mục không tồn tại, bỏ qua: $DIR"
               continue
             fi
 
@@ -162,13 +254,15 @@ jobs:
               continue
             fi
 
-            # Sử dụng file P12 đầu tiên trong thư mục
+            # Dùng file P12 đầu tiên trong thư mục
             P12_FILE="${P12_FILES[0]}"
+
+            echo "Sử dụng P12: $P12_FILE"
 
             for PROV in "${PROV_FILES[@]}"; do
               PROV_BASENAME="$(basename "$PROV" .mobileprovision)"
 
-              # Chuyển thành chữ thường và loại ký tự không hợp lệ
+              # Chuyển tên thành chữ thường và loại ký tự không phù hợp
               PROV_NAME_LOWER="$(
                 printf '%s' "$PROV_BASENAME" |
                 tr '[:upper:]' '[:lower:]' |
@@ -185,38 +279,44 @@ jobs:
 
               BUNDLE_ID="com.alone.${PROV_NAME_LOWER}"
               OUT_IPA="${PROV_NAME_LOWER}.ipa"
+              TEMP_IPA=".zsign-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${PROV_NAME_LOWER}.ipa"
 
-              echo "========================================"
+              echo "----------------------------------------"
               echo "IPA nguồn: $IPA_FILE"
               echo "P12: $P12_FILE"
               echo "Provision: $PROV"
-              echo "IPA đầu ra: $OUT_IPA"
               echo "Bundle ID: $BUNDLE_ID"
+              echo "IPA đầu ra: $OUT_IPA"
 
-              rm -f "$OUT_IPA"
+              rm -f "$TEMP_IPA"
 
               zsign \
                 -k "$P12_FILE" \
                 -p "$P12_PASS" \
                 -m "$PROV" \
                 -b "$BUNDLE_ID" \
-                -o "$OUT_IPA" \
+                -o "$TEMP_IPA" \
                 "$IPA_FILE"
 
-              if [ ! -s "$OUT_IPA" ]; then
-                echo "zsign không tạo được file: $OUT_IPA"
+              if [ ! -s "$TEMP_IPA" ]; then
+                echo "zsign không tạo được IPA: $OUT_IPA"
                 exit 1
               fi
 
+              # Chỉ thay file chính thức sau khi ký thành công
+              mv -f "$TEMP_IPA" "$OUT_IPA"
+
               LINK="https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/main/ksign/$OUT_IPA"
 
-              # Xóa dòng cũ của cùng một IPA để tránh trùng lặp
-              grep -vF " - $OUT_IPA - " a.txt > a.txt.tmp || true
-              mv a.txt.tmp a.txt
+              # Xóa dòng cũ của cùng file IPA để không bị trùng
+              grep -vF -- " - $OUT_IPA - " a.txt > a.txt.tmp || true
+              mv -f a.txt.tmp a.txt
 
               echo "$LINK - $OUT_IPA - $BUNDLE_ID" >> a.txt
 
               SIGNED_COUNT=$((SIGNED_COUNT + 1))
+
+              echo "Đã ký thành công: $OUT_IPA"
             done
           done
 
@@ -225,18 +325,28 @@ jobs:
             exit 1
           fi
 
-          echo "Đã ký thành công $SIGNED_COUNT file IPA"
+          echo "========================================"
+          echo "Tổng số IPA đã ký thành công: $SIGNED_COUNT"
 
+      # ==========================================
+      # 4. COMMIT VÀ PUSH KẾT QUẢ
+      # ==========================================
       - name: Commit and Push Changes
         shell: bash
         run: |
           set -euo pipefail
+          shopt -s nullglob
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add ksign/a.txt
-          git add ksign/*.ipa
+          git add -- ksign/a.txt
+
+          IPA_FILES=(ksign/*.ipa)
+
+          if [ "${#IPA_FILES[@]}" -gt 0 ]; then
+            git add -- "${IPA_FILES[@]}"
+          fi
 
           if git diff --cached --quiet; then
             echo "Không có thay đổi để commit"
