@@ -1,5 +1,4 @@
 
-
 name: Sign IPA Web Trigger
 
 on:
@@ -41,9 +40,10 @@ jobs:
           # Bật tính năng bỏ qua lỗi nếu thư mục trống
           shopt -s nullglob
           
+          # XÓA FILE CỦA WINDOWS ĐỂ TRÁNH LỖI TRÊN LINUX
+          rm -f third-party/minizip/iowin32.c
+          
           # Bước 1: Biên dịch các file C (zlib và minizip) thành file trung gian (.o)
-          # -I. giúp trình biên dịch tìm thấy các file .h
-          # -w giúp ẩn các cảnh báo (warning) để log sạch sẽ
           gcc -c -I. -w -O3 third-party/minizip/*.c third-party/zlib/*.c
           
           # Bước 2: Biên dịch các file C++ và liên kết với các file .o ở trên để tạo ra zsign
