@@ -1,0 +1,321 @@
+
+name: Ký IPA → đẩy về Ipaa
+
+on:
+  workflow_dispatch:
+    inputs:
+      cert_folder:
+        description: "Tên thư mục trong ksign/chungchi hoặc all"
+        required: true
+        default: "all"
+      gh_token:
+        description: "Token GitHub để push kết quả"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  sign-ipa:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout Ipaa
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Cấu hình Git
+        env:
+          TOKEN: ${{ github.event.inputs.gh_token }}
+        run: |
+          set +x
+          echo "::add-mask::$TOKEN"
+
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+
+      - name: Cài zsign
+        run: |
+          set -e
+          brew install zsign
+
+      - name: Ký IPA và tạo a.txt
+        env:
+          CERT_FOLDER: ${{ github.event.inputs.cert_folder }}
+        run: |
+          set -e
+          set +x
+
+          IPA_PATH="ksign/ipa/Ksign.ipa"
+          OUT_DIR="ksign"
+          TXT_FILE="$OUT_DIR/a.txt"
+          CERT_ROOT="ksign/chungchi"
+          P12_PASSWORD="1"
+          TOTAL_SIGNED=0
+
+          if [[ ! -f "$IPA_PATH" ]]; then
+            echo "Thiếu IPA gốc: $IPA_PATH"
+            exit 1
+          fi
+
+          if [[ ! -d "$CERT_ROOT" ]]; then
+            echo "Thiếu thư mục chứng chỉ: $CERT_ROOT"
+            exit 1
+          fi
+
+          mkdir -p "$OUT_DIR"
+
+          rm -f "$TXT_FILE"
+          touch "$TXT_FILE"
+
+          make_file_name() {
+            local INPUT_NAME="$1"
+            local RESULT
+
+            RESULT="$(
+              printf '%s' "$INPUT_NAME" |
+              tr ' ' '_' |
+              sed 's#[/\\]#_#g'
+            )"
+
+            if [[ -z "$RESULT" ]]; then
+              RESULT="$(
+                printf '%s' "$INPUT_NAME" |
+                shasum -a 256 |
+                cut -c1-12
+              )"
+            fi
+
+            printf '%s' "$RESULT"
+          }
+
+          make_bundle_slug() {
+            local INPUT_NAME="$1"
+            local RESULT
+
+            RESULT="$(
+              printf '%s' "$INPUT_NAME" |
+              tr '[:upper:]' '[:lower:]' |
+              tr ' _' '--' |
+              tr -cd '[:alnum:].-' |
+              sed \
+                -e 's/^[.-]*//' \
+                -e 's/[.-]*$//'
+            )"
+
+            if [[ -z "$RESULT" ]]; then
+              RESULT="$(
+                printf '%s' "$INPUT_NAME" |
+                shasum -a 256 |
+                cut -c1-12
+              )"
+            fi
+
+            printf '%s' "$RESULT"
+          }
+
+          url_encode() {
+            python3 -c '
+          import sys
+          import urllib.parse
+          print(urllib.parse.quote(sys.stdin.read(), safe="._-"))
+          '
+          }
+
+          sign_cert_folder() {
+            local FOLDER_PATH="$1"
+            local P12_FILE=""
+            local PROV_FILE
+            local PROV_NAME
+            local SAFE_FILE_NAME
+            local BUNDLE_SLUG
+            local NEW_BUNDLE_ID
+            local OUT_NAME
+            local OUT_IPA
+            local URL_OUT_NAME
+            local FOUND_PROVISION=0
+            local FILE
+
+            if [[ ! -d "$FOLDER_PATH" ]]; then
+              echo "Không tìm thấy thư mục: $FOLDER_PATH"
+              return 0
+            fi
+
+            echo ""
+            echo "=================================================="
+            echo "Đang xử lý: $FOLDER_PATH"
+            echo "=================================================="
+
+            while IFS= read -r -d '' FILE; do
+              P12_FILE="$FILE"
+              break
+            done < <(
+              find "$FOLDER_PATH" \
+                -type f \
+                -iname "*.p12" \
+                -print0
+            )
+
+            if [[ -z "$P12_FILE" ]]; then
+              echo "Bỏ qua vì không có file p12: $FOLDER_PATH"
+              return 0
+            fi
+
+            echo "P12: $P12_FILE"
+
+            while IFS= read -r -d '' PROV_FILE; do
+              FOUND_PROVISION=1
+
+              PROV_NAME="$(basename "$PROV_FILE")"
+              PROV_NAME="${PROV_NAME%.*}"
+
+              SAFE_FILE_NAME="$(make_file_name "$PROV_NAME")"
+              BUNDLE_SLUG="$(make_bundle_slug "$PROV_NAME")"
+
+              NEW_BUNDLE_ID="com.alone.${BUNDLE_SLUG}"
+              OUT_NAME="K${SAFE_FILE_NAME}.ipa"
+              OUT_IPA="$OUT_DIR/$OUT_NAME"
+
+              URL_OUT_NAME="$(
+                printf '%s' "$OUT_NAME" |
+                url_encode
+              )"
+
+              echo ""
+              echo "--------------------------------------------------"
+              echo "Profile   : $PROV_NAME"
+              echo "Provision : $PROV_FILE"
+              echo "P12       : $P12_FILE"
+              echo "Bundle ID : $NEW_BUNDLE_ID"
+              echo "IPA       : $OUT_IPA"
+              echo "--------------------------------------------------"
+
+              rm -f "$OUT_IPA"
+
+              zsign \
+                -k "$P12_FILE" \
+                -p "$P12_PASSWORD" \
+                -m "$PROV_FILE" \
+                -b "$NEW_BUNDLE_ID" \
+                -z 9 \
+                -o "$OUT_IPA" \
+                "$IPA_PATH"
+
+              if [[ ! -f "$OUT_IPA" ]]; then
+                echo "Ký thất bại: $PROV_FILE"
+                exit 1
+              fi
+
+              {
+                echo "Name: $PROV_NAME"
+                echo "Link: https://ipaa.pages.dev/ksign/$URL_OUT_NAME"
+                echo "Bundleid: $NEW_BUNDLE_ID"
+                echo ""
+              } >> "$TXT_FILE"
+
+              TOTAL_SIGNED=$((TOTAL_SIGNED + 1))
+
+              echo "Đã ký thành công: $OUT_IPA"
+            done < <(
+              find "$FOLDER_PATH" \
+                -type f \
+                -iname "*.mobileprovision" \
+                -print0
+            )
+
+            if [[ "$FOUND_PROVISION" -eq 0 ]]; then
+              echo "Bỏ qua vì không có mobileprovision: $FOLDER_PATH"
+            fi
+          }
+
+          case "$CERT_FOLDER" in
+            all)
+              ;;
+            *"/"*|*".."*)
+              echo "Tên thư mục không hợp lệ: $CERT_FOLDER"
+              exit 1
+              ;;
+          esac
+
+          if [[ "$CERT_FOLDER" == "all" ]]; then
+            FOUND_FOLDER=0
+
+            for FOLDER_PATH in "$CERT_ROOT"/*/; do
+              [[ -d "$FOLDER_PATH" ]] || continue
+
+              FOUND_FOLDER=1
+              sign_cert_folder "${FOLDER_PATH%/}"
+            done
+
+            if [[ "$FOUND_FOLDER" -eq 0 ]]; then
+              echo "Không có thư mục con trong: $CERT_ROOT"
+              exit 1
+            fi
+          else
+            SELECTED_FOLDER="$CERT_ROOT/$CERT_FOLDER"
+
+            if [[ ! -d "$SELECTED_FOLDER" ]]; then
+              echo "Không tìm thấy thư mục: $SELECTED_FOLDER"
+              exit 1
+            fi
+
+            sign_cert_folder "$SELECTED_FOLDER"
+          fi
+
+          echo ""
+          echo "=================================================="
+          echo "Tổng số IPA đã ký: $TOTAL_SIGNED"
+          echo "=================================================="
+
+          if [[ "$TOTAL_SIGNED" -eq 0 ]]; then
+            echo "Không có IPA nào được ký."
+            exit 1
+          fi
+
+          echo ""
+          echo "Nội dung $TXT_FILE:"
+          cat "$TXT_FILE"
+
+      - name: Commit và push về Ipaa
+        env:
+          TOKEN: ${{ github.event.inputs.gh_token }}
+        run: |
+          set -e
+          set +x
+
+          echo "::add-mask::$TOKEN"
+
+          AUTH_HEADER="$(
+            printf 'x-access-token:%s' "$TOKEN" |
+            base64 |
+            tr -d '\n'
+          )"
+
+          git add -- ksign/a.txt
+
+          while IFS= read -r -d '' IPA_FILE; do
+            git add -- "$IPA_FILE"
+          done < <(
+            find ksign \
+              -maxdepth 1 \
+              -type f \
+              -name "*.ipa" \
+              -print0
+          )
+
+          if git diff --cached --quiet; then
+            echo "Không có thay đổi để commit."
+            exit 0
+          fi
+
+          git commit -m "Auto Signed IPA(s)"
+
+          git \
+            -c "http.extraHeader=AUTHORIZATION: basic $AUTH_HEADER" \
+            push \
+            "https://github.com/${{ github.repository }}.git" \
+            HEAD:main
+
+          echo "Đã push IPA thành công."
