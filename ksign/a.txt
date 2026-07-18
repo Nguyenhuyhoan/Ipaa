@@ -1,16 +1,16 @@
-Name: BOC_International2
+Name: BOC International2
 Link: https://ipaa.pages.dev/ksign/KBOC_International2.ipa
-Bundleid: com.alone.boc-international2
+Bundleid: com.alone.boc_international2
 
-Name: BOC_International3
+Name: BOC International3
 Link: https://ipaa.pages.dev/ksign/KBOC_International3.ipa
-Bundleid: com.alone.boc-international3
+Bundleid: com.alone.boc_international3
 
-Name: BOC_International4
+Name: BOC International4
 Link: https://ipaa.pages.dev/ksign/KBOC_International4.ipa
-Bundleid: com.alone.boc-international4
+Bundleid: com.alone.boc_international4
 
-Name: BOC_International1
+Name: BOC International1
 Link: https://ipaa.pages.dev/ksign/KBOC_International1.ipa
-Bundleid: com.alone.boc-international1
+Bundleid: com.alone.boc_international1
 
