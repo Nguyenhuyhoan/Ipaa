@@ -1,4 +1,3 @@
-
 name: Ký IPA → đẩy về Ipaa
 
 on:
@@ -91,6 +90,18 @@ jobs:
             printf '%s' "$RESULT"
           }
 
+          make_display_name() {
+            local INPUT_NAME="$1"
+            local RESULT
+
+            RESULT="$(
+              printf '%s' "$INPUT_NAME" |
+              tr '_' ' '
+            )"
+
+            printf '%s' "$RESULT"
+          }
+
           make_bundle_slug() {
             local INPUT_NAME="$1"
             local RESULT
@@ -98,11 +109,11 @@ jobs:
             RESULT="$(
               printf '%s' "$INPUT_NAME" |
               tr '[:upper:]' '[:lower:]' |
-              tr ' _' '--' |
-              tr -cd '[:alnum:].-' |
+              tr ' -' '__' |
+              tr -cd '[:alnum:]_.' |
               sed \
-                -e 's/^[.-]*//' \
-                -e 's/[.-]*$//'
+                -e 's/^[._]*//' \
+                -e 's/[._]*$//'
             )"
 
             if [[ -z "$RESULT" ]]; then
@@ -129,6 +140,7 @@ jobs:
             local P12_FILE=""
             local PROV_FILE
             local PROV_NAME
+            local DISPLAY_NAME
             local SAFE_FILE_NAME
             local BUNDLE_SLUG
             local NEW_BUNDLE_ID
@@ -171,6 +183,7 @@ jobs:
               PROV_NAME="$(basename "$PROV_FILE")"
               PROV_NAME="${PROV_NAME%.*}"
 
+              DISPLAY_NAME="$(make_display_name "$PROV_NAME")"
               SAFE_FILE_NAME="$(make_file_name "$PROV_NAME")"
               BUNDLE_SLUG="$(make_bundle_slug "$PROV_NAME")"
 
@@ -185,7 +198,7 @@ jobs:
 
               echo ""
               echo "--------------------------------------------------"
-              echo "Profile   : $PROV_NAME"
+              echo "Profile   : $DISPLAY_NAME"
               echo "Provision : $PROV_FILE"
               echo "P12       : $P12_FILE"
               echo "Bundle ID : $NEW_BUNDLE_ID"
@@ -209,7 +222,7 @@ jobs:
               fi
 
               {
-                echo "Name: $PROV_NAME"
+                echo "Name: $DISPLAY_NAME"
                 echo "Link: https://ipaa.pages.dev/ksign/$URL_OUT_NAME"
                 echo "Bundleid: $NEW_BUNDLE_ID"
                 echo ""
