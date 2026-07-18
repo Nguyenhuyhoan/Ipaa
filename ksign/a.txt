@@ -1,0 +1,7 @@
+Link: https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/main/ksign/vietnam-1.ipa
+Name: vietnam 1
+Bundleid: com.alone.vietnam-1
+
+Link: https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/main/ksign/vietnam-2.ipa
+Name: vietnam 2
+Bundleid: com.alone.vietnam-2
