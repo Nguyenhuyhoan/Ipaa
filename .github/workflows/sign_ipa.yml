@@ -23,7 +23,7 @@ on:
 permissions:
   contents: write
 
-# Không cho nhiều lượt ký chạy đồng thời để tránh xung đột khi push
+# Tránh nhiều lượt ký cùng push vào main gây xung đột
 concurrency:
   group: sign-ipa-main
   cancel-in-progress: false
@@ -34,7 +34,7 @@ jobs:
 
     steps:
       # ==========================================
-      # 1. TẢI REPOSITORY
+      # 1. CHECKOUT REPOSITORY
       # ==========================================
       - name: Checkout Repository
         uses: actions/checkout@v5
@@ -59,7 +59,8 @@ jobs:
             zip \
             curl \
             build-essential \
-            libssl-dev
+            libssl-dev \
+            python3
 
           echo "Đang tải mã nguồn zsign..."
 
@@ -70,16 +71,13 @@ jobs:
           unzip -q zsign.zip
           cd zsign-master/src
 
-          echo "Cấu trúc thư mục mã nguồn:"
-          find . -maxdepth 3 -type f | sort
-
           # Xóa file chỉ dành cho Windows
           rm -f third-party/minizip/iowin32.c
 
           # Tạo thư mục chứa các object C
           mkdir -p build-objects
 
-          # Tự động lấy tất cả thư mục để thêm vào include path
+          # Tự động thêm tất cả thư mục mã nguồn vào include path
           INCLUDE_FLAGS=()
 
           while IFS= read -r -d '' INCLUDE_DIR; do
@@ -93,7 +91,6 @@ jobs:
           while IFS= read -r -d '' C_FILE; do
             C_COUNT=$((C_COUNT + 1))
 
-            # Chuyển đường dẫn thành tên object duy nhất
             OBJECT_NAME="$(
               printf '%s' "$C_FILE" |
               sed 's#^\./##; s#[/.]#_#g'
@@ -135,17 +132,17 @@ jobs:
           )
 
           if [ "${#CPP_FILES[@]}" -eq 0 ]; then
-            echo "Không tìm thấy file C++ của zsign"
+            echo "Không tìm thấy mã nguồn C++ của zsign"
             exit 1
           fi
 
-          echo "Các file C++ sẽ được biên dịch:"
+          echo "Danh sách file C++:"
 
           for CPP_FILE in "${CPP_FILES[@]}"; do
             echo "$CPP_FILE"
           done
 
-          echo "Đang liên kết chương trình zsign..."
+          echo "Đang biên dịch zsign..."
 
           g++ \
             -w \
@@ -157,18 +154,18 @@ jobs:
             -pthread \
             -o zsign
 
-          if [ ! -f zsign ]; then
+          if [ ! -s zsign ]; then
             echo "Không tạo được file thực thi zsign"
             exit 1
           fi
 
           sudo install -m 0755 zsign /usr/local/bin/zsign
 
-          echo "Đã cài đặt zsign tại:"
+          echo "Đã cài đặt zsign:"
           command -v zsign
 
       # ==========================================
-      # 3. KÝ IPA
+      # 3. KÝ IPA VÀ CẬP NHẬT a.txt
       # ==========================================
       - name: Sign IPA and Update a.txt
         shell: bash
@@ -185,7 +182,7 @@ jobs:
           echo "IPA được chọn: $IPA_INPUT"
           echo "Thư mục chứng chỉ: $CERT_FOLDER"
 
-          # Không cho phép truy cập file ngoài thư mục ksign
+          # Không cho phép truy cập file nằm ngoài thư mục ksign
           if [ "$IPA_INPUT" != "$(basename "$IPA_INPUT")" ]; then
             echo "Tên file IPA không hợp lệ: $IPA_INPUT"
             exit 1
@@ -195,7 +192,7 @@ jobs:
             *.ipa|*.IPA)
               ;;
             *)
-              echo "File được chọn không phải là IPA: $IPA_INPUT"
+              echo "File được chọn không phải IPA: $IPA_INPUT"
               exit 1
               ;;
           esac
@@ -207,14 +204,13 @@ jobs:
             exit 1
           fi
 
-          # Đảm bảo a.txt tồn tại
           touch a.txt
 
           # Lấy danh sách thư mục chứng chỉ
           if [ "$CERT_FOLDER" = "ALL" ]; then
             DIRS=(chungchi/*/)
           else
-            # Chặn đường dẫn không an toàn
+            # Ngăn input đường dẫn không an toàn
             if [[ "$CERT_FOLDER" == *"/"* ]] ||
                [ "$CERT_FOLDER" = "." ] ||
                [ "$CERT_FOLDER" = ".." ]; then
@@ -262,7 +258,7 @@ jobs:
             for PROV in "${PROV_FILES[@]}"; do
               PROV_BASENAME="$(basename "$PROV" .mobileprovision)"
 
-              # Chuyển tên thành chữ thường và loại ký tự không phù hợp
+              # Chuyển thành chữ thường và chuẩn hóa tên file
               PROV_NAME_LOWER="$(
                 printf '%s' "$PROV_BASENAME" |
                 tr '[:upper:]' '[:lower:]' |
@@ -279,6 +275,7 @@ jobs:
 
               BUNDLE_ID="com.alone.${PROV_NAME_LOWER}"
               OUT_IPA="${PROV_NAME_LOWER}.ipa"
+
               TEMP_IPA=".zsign-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${PROV_NAME_LOWER}.ipa"
 
               echo "----------------------------------------"
@@ -308,11 +305,156 @@ jobs:
 
               LINK="https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/main/ksign/$OUT_IPA"
 
-              # Xóa dòng cũ của cùng file IPA để không bị trùng
-              grep -vF -- " - $OUT_IPA - " a.txt > a.txt.tmp || true
-              mv -f a.txt.tmp a.txt
+              # Cập nhật a.txt:
+              #
+              # Link: URL
+              # Name: vietnam 1
+              # Bundleid: com.alone.vietnam-1
+              #
+              # Dấu gạch ngang trong Name sẽ được thay bằng dấu cách.
+              # Tự chuyển dữ liệu định dạng cũ sang định dạng mới.
+              LINK="$LINK" \
+              OUT_IPA="$OUT_IPA" \
+              BUNDLE_ID="$BUNDLE_ID" \
+              python3 <<'PY'
+          import os
+          import re
+          from pathlib import Path
+          from urllib.parse import unquote, urlparse
 
-              echo "$LINK - $OUT_IPA - $BUNDLE_ID" >> a.txt
+          file_path = Path("a.txt")
+
+          current_link = os.environ["LINK"]
+          current_ipa = os.environ["OUT_IPA"]
+          current_bundle_id = os.environ["BUNDLE_ID"]
+
+          def display_name(ipa_name):
+              """
+              Chuyển vietnam-1.ipa thành vietnam 1.
+              """
+              name = Path(ipa_name).stem
+              name = name.replace("-", " ")
+              name = re.sub(r"\s+", " ", name)
+              return name.strip()
+
+          def ipa_from_link(link):
+              """
+              Lấy tên file IPA từ URL.
+              """
+              try:
+                  path = unquote(urlparse(link).path)
+                  return Path(path).name
+              except Exception:
+                  return ""
+
+          # Key là tên file IPA thật, ví dụ vietnam-1.ipa.
+          # Nhờ vậy ký lại cùng file sẽ cập nhật thay vì tạo mục trùng.
+          records = {}
+
+          if file_path.exists():
+              lines = file_path.read_text(
+                  encoding="utf-8",
+                  errors="ignore"
+              ).splitlines()
+          else:
+              lines = []
+
+          index = 0
+
+          while index < len(lines):
+              line = lines[index].strip()
+
+              if not line:
+                  index += 1
+                  continue
+
+              # Đọc định dạng mới:
+              #
+              # Link: ...
+              # Name: ...
+              # Bundleid: ...
+              if line.startswith("Link:"):
+                  link = line[len("Link:"):].strip()
+                  old_name = ""
+                  bundle_id = ""
+
+                  if index + 1 < len(lines):
+                      next_line = lines[index + 1].strip()
+
+                      if next_line.startswith("Name:"):
+                          old_name = next_line[len("Name:"):].strip()
+                          index += 1
+
+                  if index + 1 < len(lines):
+                      next_line = lines[index + 1].strip()
+
+                      if next_line.startswith("Bundleid:"):
+                          bundle_id = next_line[len("Bundleid:"):].strip()
+                          index += 1
+
+                  ipa_name = ipa_from_link(link)
+
+                  if not ipa_name and old_name:
+                      ipa_name = old_name.replace(" ", "-") + ".ipa"
+
+                  if link and ipa_name and bundle_id:
+                      records[ipa_name] = {
+                          "link": link,
+                          "ipa_name": ipa_name,
+                          "bundle_id": bundle_id
+                      }
+
+                  index += 1
+                  continue
+
+              # Đọc định dạng cũ:
+              #
+              # URL - vietnam-1.ipa - com.alone.vietnam-1
+              old_format = re.match(
+                  r"^(https?://.+?)\s+-\s+(.+?\.ipa)\s+-\s+(\S+)$",
+                  line,
+                  flags=re.IGNORECASE
+              )
+
+              if old_format:
+                  link = old_format.group(1).strip()
+                  ipa_name = old_format.group(2).strip()
+                  bundle_id = old_format.group(3).strip()
+
+                  records[ipa_name] = {
+                      "link": link,
+                      "ipa_name": ipa_name,
+                      "bundle_id": bundle_id
+                  }
+
+              index += 1
+
+          # Thêm mới hoặc cập nhật IPA hiện tại
+          records[current_ipa] = {
+              "link": current_link,
+              "ipa_name": current_ipa,
+              "bundle_id": current_bundle_id
+          }
+
+          blocks = []
+
+          for record in records.values():
+              name = display_name(record["ipa_name"])
+
+              blocks.append(
+                  f"Link: {record['link']}\n"
+                  f"Name: {name}\n"
+                  f"Bundleid: {record['bundle_id']}"
+              )
+
+          # Tạo một dòng trống giữa mỗi IPA
+          content = "\n\n".join(blocks)
+
+          if content:
+              content += "\n"
+
+          file_path.write_text(content, encoding="utf-8")
+          PY
 
               SIGNED_COUNT=$((SIGNED_COUNT + 1))
 
@@ -327,6 +469,9 @@ jobs:
 
           echo "========================================"
           echo "Tổng số IPA đã ký thành công: $SIGNED_COUNT"
+
+          echo "Nội dung a.txt:"
+          cat a.txt
 
       # ==========================================
       # 4. COMMIT VÀ PUSH KẾT QUẢ
