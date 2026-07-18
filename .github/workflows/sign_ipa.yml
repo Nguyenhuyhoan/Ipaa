@@ -1,3 +1,4 @@
+
 name: Ký IPA Tự Động
 on:
   workflow_dispatch:
@@ -16,9 +17,8 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Cài đặt công cụ zsign (Tool ký IPA siêu tốc)
-        run: |
-          brew install zsign
+      - name: Cài đặt công cụ zsign
+        run: brew install zsign
           
       - name: Thực hiện Ký IPA và Tạo a.txt
         run: |
@@ -27,13 +27,14 @@ jobs:
           TXT_FILE="$OUT_DIR/a.txt"
           
           # Xóa a.txt cũ nếu có để tạo mới
-          rm -f $TXT_FILE
-          touch $TXT_FILE
+          rm -f "$TXT_FILE"
+          touch "$TXT_FILE"
 
           # Hàm xử lý ký 1 chứng chỉ
           sign_single_cert() {
-            FOLDER_PATH=$1
-            # Tìm file p12 và mobileprovision
+            FOLDER_PATH="$1"
+            
+            # Tìm file p12 và mobileprovision (hỗ trợ tên có dấu cách)
             P12_FILE=$(find "$FOLDER_PATH" -name "*.p12" | head -n 1)
             PROV_FILE=$(find "$FOLDER_PATH" -name "*.mobileprovision" | head -n 1)
             
@@ -42,10 +43,10 @@ jobs:
               return
             fi
 
-            # Lấy tên file mobileprovision (bỏ đuôi)
+            # Lấy tên file mobileprovision (giữ nguyên hoa/thường)
             PROV_NAME=$(basename "$PROV_FILE" .mobileprovision)
             
-            # Tạo Bundle ID (chữ thường)
+            # Tạo Bundle ID (chuyển tên thành chữ thường)
             PROV_NAME_LOWER=$(echo "$PROV_NAME" | tr '[:upper:]' '[:lower:]')
             NEW_BUNDLE_ID="com.alone.$PROV_NAME_LOWER"
             
@@ -54,25 +55,28 @@ jobs:
             
             echo "Đang ký: $PROV_NAME | BundleID: $NEW_BUNDLE_ID"
             
-            # Dùng zsign để đổi BundleID và ký (Mặc định pass p12 là 1, nếu khác bạn sửa số 1 ở dưới)
+            # Dùng zsign để ký (Mật khẩu p12 đang để là 1)
             zsign -k "$P12_FILE" -p "1" -m "$PROV_FILE" -b "$NEW_BUNDLE_ID" -o "$OUT_IPA" "$IPA_PATH"
             
             # Ghi thông tin vào a.txt
-            # Lưu ý: Link này là link tải raw từ private repo, cần token để tải.
-            echo "Name: $PROV_NAME" >> $TXT_FILE
-            echo "Link: https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/main/$OUT_IPA" >> $TXT_FILE
-            echo "Bundleid: $NEW_BUNDLE_ID" >> $TXT_FILE
-            echo "" >> $TXT_FILE
+            echo "Name: $PROV_NAME" >> "$TXT_FILE"
+            # Thay khoảng trắng thành %20 cho link tải
+            SAFE_IPA_NAME=$(echo "$PROV_NAME" | sed 's/ /%20/g')
+            echo "Link: https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/main/ksign/$SAFE_IPA_NAME.ipa" >> "$TXT_FILE"
+            echo "Bundleid: $NEW_BUNDLE_ID" >> "$TXT_FILE"
+            echo "" >> "$TXT_FILE"
           }
 
           if [ "${{ github.event.inputs.cert_folder }}" == "all" ]; then
-            # Lặp qua tất cả thư mục trong chungchi/
-            for d in chungchi/*/ ; do
+            # Lặp qua tất cả thư mục trong ksign/chungchi/
+            for d in ksign/chungchi/*/ ; do
+              # Xóa dấu / ở cuối đường dẫn
+              d=${d%/}
               sign_single_cert "$d"
             done
           else
             # Ký 1 thư mục cụ thể
-            sign_single_cert "chungchi/${{ github.event.inputs.cert_folder }}"
+            sign_single_cert "ksign/chungchi/${{ github.event.inputs.cert_folder }}"
           fi
 
       - name: Commit và Push file đã ký lên Repo
