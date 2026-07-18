@@ -5,97 +5,245 @@ on:
   workflow_dispatch:
     inputs:
       ipa_file:
-        description: 'Tên file IPA cần ký'
+        description: "Tên file IPA cần ký"
         required: true
+        type: string
+
       cert_folder:
-        description: 'Tên thư mục chứng chỉ (hoặc ALL)'
+        description: "Tên thư mục chứng chỉ hoặc ALL"
         required: true
+        type: string
+
       p12_password:
-        description: 'Mật khẩu file p12'
+        description: "Mật khẩu file P12"
         required: false
-        default: '1'
+        default: "1"
+        type: string
+
+permissions:
+  contents: write
+
+# Tránh nhiều lượt ký cùng lúc gây xung đột khi push
+concurrency:
+  group: sign-ipa-main
+  cancel-in-progress: false
 
 jobs:
   sign:
     runs-on: ubuntu-22.04
+
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v5
         with:
           ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
 
-      - name: Install zsign (Biên dịch chuẩn xác 100%)
+      - name: Install zsign
+        shell: bash
         run: |
+          set -euo pipefail
+
           sudo apt-get update
-          sudo apt-get install -y zip unzip curl libssl-dev build-essential
-          
-          # Tải mã nguồn gốc
-          wget https://github.com/zhlynn/zsign/archive/refs/heads/master.zip -O zsign.zip
-          unzip zsign.zip
-          
-          # Đứng ở thư mục gốc của mã nguồn (zsign-master)
-          cd zsign-master
-          
-          # Xóa file Windows để tránh lỗi trên Linux
-          rm -f src/third-party/minizip/iowin32.c
-          
-          # Bước 1: Biên dịch thư viện C (zlib và minizip nằm trong src)
-          gcc -c -I./src/third-party/zlib -I./src/third-party/minizip -w -O3 src/third-party/minizip/*.c src/third-party/zlib/*.c
-          
-          # Bước 2: Biên dịch toàn bộ C++ (gom từ thư mục gốc và thư mục src)
-          g++ -I. -I./src -I./common -I./macho -I./openssl -I./src/third-party/minizip -w -O3 src/*.cpp common/*.cpp macho/*.cpp openssl/*.cpp *.o -lcrypto -o zsign
-          
-          # Cài đặt vào hệ thống
-          sudo mv zsign /usr/local/bin/
-          sudo chmod +x /usr/local/bin/zsign
+          sudo apt-get install -y \
+            wget \
+            zip \
+            unzip \
+            curl \
+            libssl-dev \
+            build-essential
+
+          wget \
+            https://github.com/zhlynn/zsign/archive/refs/heads/master.zip \
+            -O zsign.zip
+
+          unzip -q zsign.zip
+          cd zsign-master/src
+
+          # File này chỉ dành cho Windows
+          rm -f third-party/minizip/iowin32.c
+
+          # Biên dịch thư viện C
+          gcc \
+            -c \
+            -I./third-party/zlib \
+            -I./third-party/minizip \
+            -w \
+            -O3 \
+            third-party/minizip/*.c \
+            third-party/zlib/*.c
+
+          # Biên dịch zsign.
+          # Các thư mục common, macho và openssl nằm bên trong src.
+          g++ \
+            -I. \
+            -I./common \
+            -I./macho \
+            -I./openssl \
+            -I./third-party/minizip \
+            -I./third-party/zlib \
+            -w \
+            -O3 \
+            ./*.cpp \
+            common/*.cpp \
+            macho/*.cpp \
+            openssl/*.cpp \
+            ./*.o \
+            -lcrypto \
+            -o zsign
+
+          sudo install -m 0755 zsign /usr/local/bin/zsign
+
+          echo "Đã cài đặt zsign:"
+          command -v zsign
 
       - name: Sign IPA and Update a.txt
+        shell: bash
+        env:
+          IPA_INPUT: ${{ inputs.ipa_file }}
+          CERT_FOLDER: ${{ inputs.cert_folder }}
+          P12_PASS: ${{ inputs.p12_password }}
         run: |
-          # Di chuyển vào thư mục ksign của bạn
-          cd ksign
-          
-          IPA_FILE="${{ github.event.inputs.ipa_file }}"
-          CERT_FOLDER="${{ github.event.inputs.cert_folder }}"
-          P12_PASS="${{ github.event.inputs.p12_password }}"
-          
-          # Đảm bảo file a.txt tồn tại
-          touch a.txt
+          set -euo pipefail
+          shopt -s nullglob
 
-          if [ "$CERT_FOLDER" == "ALL" ]; then
-            DIRS=$(ls -d chungchi/*/)
-          else
-            DIRS="chungchi/$CERT_FOLDER/"
+          cd ksign
+
+          # Không cho phép input đi ra ngoài thư mục ksign
+          if [ "$IPA_INPUT" != "$(basename "$IPA_INPUT")" ]; then
+            echo "Tên IPA không hợp lệ: $IPA_INPUT"
+            exit 1
           fi
 
-          for DIR in $DIRS; do
-            P12_FILE=$(ls "$DIR"*.p12 | head -n 1)
-            PROV_FILES=$(ls "$DIR"*.mobileprovision)
+          IPA_FILE="$IPA_INPUT"
 
-            for PROV in $PROV_FILES; do
-              # Lấy tên mobileprovision, chuyển thành chữ thường
-              PROV_BASENAME=$(basename "$PROV" .mobileprovision)
-              PROV_NAME_LOWER=$(echo "$PROV_BASENAME" | tr '[:upper:]' '[:lower:]')
-              
-              BUNDLE_ID="com.alone.$PROV_NAME_LOWER"
+          if [ ! -f "$IPA_FILE" ]; then
+            echo "Không tìm thấy file: ksign/$IPA_FILE"
+            exit 1
+          fi
+
+          touch a.txt
+
+          if [ "$CERT_FOLDER" = "ALL" ]; then
+            DIRS=(chungchi/*/)
+          else
+            if [ "$CERT_FOLDER" != "$(basename "$CERT_FOLDER")" ]; then
+              echo "Tên thư mục chứng chỉ không hợp lệ"
+              exit 1
+            fi
+
+            DIRS=("chungchi/$CERT_FOLDER/")
+          fi
+
+          if [ "${#DIRS[@]}" -eq 0 ]; then
+            echo "Không tìm thấy thư mục chứng chỉ nào"
+            exit 1
+          fi
+
+          SIGNED_COUNT=0
+
+          for DIR in "${DIRS[@]}"; do
+            if [ ! -d "$DIR" ]; then
+              echo "Không tồn tại thư mục: $DIR"
+              continue
+            fi
+
+            P12_FILES=("$DIR"*.p12)
+            PROV_FILES=("$DIR"*.mobileprovision)
+
+            if [ "${#P12_FILES[@]}" -eq 0 ]; then
+              echo "Không tìm thấy file .p12 trong: $DIR"
+              continue
+            fi
+
+            if [ "${#PROV_FILES[@]}" -eq 0 ]; then
+              echo "Không tìm thấy file .mobileprovision trong: $DIR"
+              continue
+            fi
+
+            # Sử dụng file P12 đầu tiên trong thư mục
+            P12_FILE="${P12_FILES[0]}"
+
+            for PROV in "${PROV_FILES[@]}"; do
+              PROV_BASENAME="$(basename "$PROV" .mobileprovision)"
+
+              # Chuyển thành chữ thường và loại ký tự không hợp lệ
+              PROV_NAME_LOWER="$(
+                printf '%s' "$PROV_BASENAME" |
+                tr '[:upper:]' '[:lower:]' |
+                sed -E \
+                  -e 's/[^a-z0-9-]+/-/g' \
+                  -e 's/^-+//' \
+                  -e 's/-+$//'
+              )"
+
+              if [ -z "$PROV_NAME_LOWER" ]; then
+                echo "Tên mobileprovision không hợp lệ: $PROV"
+                continue
+              fi
+
+              BUNDLE_ID="com.alone.${PROV_NAME_LOWER}"
               OUT_IPA="${PROV_NAME_LOWER}.ipa"
 
-              echo "Đang ký $OUT_IPA với BundleID: $BUNDLE_ID"
-              
-              # Chạy zsign để ký IPA
-              zsign -k "$P12_FILE" -p "$P12_PASS" -m "$PROV" -b "$BUNDLE_ID" -o "$OUT_IPA" "$IPA_FILE"
+              echo "========================================"
+              echo "IPA nguồn: $IPA_FILE"
+              echo "P12: $P12_FILE"
+              echo "Provision: $PROV"
+              echo "IPA đầu ra: $OUT_IPA"
+              echo "Bundle ID: $BUNDLE_ID"
 
-              # Ghi vào file a.txt
+              rm -f "$OUT_IPA"
+
+              zsign \
+                -k "$P12_FILE" \
+                -p "$P12_PASS" \
+                -m "$PROV" \
+                -b "$BUNDLE_ID" \
+                -o "$OUT_IPA" \
+                "$IPA_FILE"
+
+              if [ ! -s "$OUT_IPA" ]; then
+                echo "zsign không tạo được file: $OUT_IPA"
+                exit 1
+              fi
+
               LINK="https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/main/ksign/$OUT_IPA"
+
+              # Xóa dòng cũ của cùng một IPA để tránh trùng lặp
+              grep -vF " - $OUT_IPA - " a.txt > a.txt.tmp || true
+              mv a.txt.tmp a.txt
+
               echo "$LINK - $OUT_IPA - $BUNDLE_ID" >> a.txt
+
+              SIGNED_COUNT=$((SIGNED_COUNT + 1))
             done
           done
 
+          if [ "$SIGNED_COUNT" -eq 0 ]; then
+            echo "Không có IPA nào được ký"
+            exit 1
+          fi
+
+          echo "Đã ký thành công $SIGNED_COUNT file IPA"
+
       - name: Commit and Push Changes
+        shell: bash
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add ksign/*.ipa ksign/a.txt
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add ksign/a.txt
+          git add ksign/*.ipa
+
+          if git diff --cached --quiet; then
+            echo "Không có thay đổi để commit"
+            exit 0
+          fi
+
           git commit -m "Auto signed IPA and updated ksign/a.txt"
+
           git pull --rebase origin main
-          git push origin main
+          git push origin HEAD:main
