@@ -1,4 +1,5 @@
 
+
 name: Sign IPA Web Trigger
 
 on:
@@ -17,7 +18,7 @@ on:
 
 jobs:
   sign:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04 # Dùng bản 22.04 để biên dịch mượt mà, không bị lỗi OpenSSL
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v3
@@ -25,12 +26,15 @@ jobs:
           ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Install zsign (Biên dịch từ mã nguồn)
+      - name: Install zsign (Biên dịch bằng CMake)
         run: |
           sudo apt-get update
-          sudo apt-get install -y zip unzip curl libssl-dev build-essential
+          sudo apt-get install -y zip unzip curl libssl-dev build-essential cmake
           git clone https://github.com/zhlynn/zsign.git
           cd zsign
+          mkdir build
+          cd build
+          cmake ..
           make
           sudo mv zsign /usr/local/bin/
           sudo chmod +x /usr/local/bin/zsign
