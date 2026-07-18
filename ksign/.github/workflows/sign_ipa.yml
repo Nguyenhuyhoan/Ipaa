@@ -1,80 +1,81 @@
 name: Sign IPA Web Trigger
 
 on:
-  workflow_dispatch:
-    inputs:
-      ipa_file:
-        description: 'Tên file IPA cần ký (vd: app.ipa)'
-        required: true
-      cert_folder:
-        description: 'Tên thư mục chứng chỉ (hoặc ALL để ký tất cả)'
-        required: true
-      p12_password:
-        description: 'Mật khẩu file p12 (để trống nếu không có)'
-        required: false
-        default: '1'
+workflow_dispatch:
+inputs:
+ipa_file:
+description: 'Tên file IPA cần ký'
+required: true
+cert_folder:
+description: 'Tên thư mục chứng chỉ (hoặc ALL)'
+required: true
+p12_password:
+description: 'Mật khẩu file p12'
+required: false
+default: '1'
 
 jobs:
-  sign:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v3
-        with:
-          ref: ksign
-          token: ${{ secrets.GITHUB_TOKEN }}
+sign:
+runs-on: ubuntu-latest
+steps:
+- name: Checkout Repository
+uses: actions/checkout@v3
+with:
+ref: ksign
+token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Install zsign
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y zip unzip curl
-          wget https://github.com/zhlynn/zsign/releases/download/v1.1.4/zsign_1.1.4_Linux_x86_64.zip
-          unzip zsign_1.1.4_Linux_x86_64.zip
-          sudo mv zsign /usr/local/bin/
-          sudo chmod +x /usr/local/bin/zsign
+- name: Install zsign
+run: |
+sudo apt-get update
+sudo apt-get install -y zip unzip curl
+wget https://github.com/zhlynn/zsign/releases/download/v1.1.4/zsign_1.1.4_Linux_x86_64.zip
+unzip zsign_1.1.4_Linux_x86_64.zip
+sudo mv zsign /usr/local/bin/
+sudo chmod +x /usr/local/bin/zsign
 
-      - name: Sign IPA and Update a.txt
-        run: |
-          IPA_FILE="${{ github.event.inputs.ipa_file }}"
-          CERT_FOLDER="${{ github.event.inputs.cert_folder }}"
-          P12_PASS="${{ github.event.inputs.p12_password }}"
-          
-          # Xác định danh sách thư mục chứng chỉ
-          if [ "$CERT_FOLDER" == "ALL" ]; then
-            DIRS=$(ls -d chungchi/*/)
-          else
-            DIRS="chungchi/$CERT_FOLDER/"
-          fi
+- name: Sign IPA and Update a.txt
+run: |
+IPA_FILE="${{ github.event.inputs.ipa_file }}"
+CERT_FOLDER="${{ github.event.inputs.cert_folder }}"
+P12_PASS="${{ github.event.inputs.p12_password }}"
 
-          for DIR in $DIRS; do
-            # Tìm file p12
-            P12_FILE=$(ls "$DIR"*.p12 | head -n 1)
-            # Tìm các file mobileprovision
-            PROV_FILES=$(ls "$DIR"*.mobileprovision)
+# Đảm bảo file a.txt tồn tại
+touch a.txt
 
-            for PROV in $PROV_FILES; do
-              # Lấy tên mobileprovision, chuyển thành chữ thường
-              PROV_BASENAME=$(basename "$PROV" .mobileprovision)
-              PROV_NAME_LOWER=$(echo "$PROV_BASENAME" | tr '[:upper:]' '[:lower:]')
-              
-              BUNDLE_ID="com.alone.$PROV_NAME_LOWER"
-              OUT_IPA="${PROV_NAME_LOWER}.ipa"
+if [ "$CERT_FOLDER" == "ALL" ]; then
+DIRS=$(ls -d chungchi/*/)
+else
+DIRS="chungchi/$CERT_FOLDER/"
+fi
 
-              echo "Đang ký $OUT_IPA với BundleID: $BUNDLE_ID"
-              
-              # Chạy zsign
-              zsign -k "$P12_FILE" -p "$P12_PASS" -m "$PROV" -b "$BUNDLE_ID" -o "$OUT_IPA" "$IPA_FILE"
+for DIR in $DIRS; do
+P12_FILE=$(ls "$DIR"*.p12 | head -n 1)
+PROV_FILES=$(ls "$DIR"*.mobileprovision)
 
-              # Ghi vào file a.txt
-              LINK="https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/ksign/$OUT_IPA"
-              echo "$LINK - $OUT_IPA - $BUNDLE_ID" >> a.txt
-            done
-          done
+for PROV in $PROV_FILES; do
+# Lấy tên mobileprovision, chuyển thành chữ thường
+PROV_BASENAME=$(basename "$PROV" .mobileprovision)
+PROV_NAME_LOWER=$(echo "$PROV_BASENAME" | tr '[:upper:]' '[:lower:]')
 
-      - name: Commit and Push Changes
-        run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add *.ipa a.txt
-          git commit -m "Auto signed IPA and updated a.txt"
-          git push origin ksign
+BUNDLE_ID="com.alone.$PROV_NAME_LOWER"
+OUT_IPA="${PROV_NAME_LOWER}.ipa"
+
+echo "Đang ký $OUT_IPA với BundleID: $BUNDLE_ID"
+
+# Chạy zsign
+zsign -k "$P12_FILE" -p "$P12_PASS" -m "$PROV" -b "$BUNDLE_ID" -o "$OUT_IPA" "$IPA_FILE"
+
+# Ghi vào file a.txt (Link - Tên IPA - BundleID)
+LINK="https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/ksign/$OUT_IPA"
+echo "$LINK - $OUT_IPA - $BUNDLE_ID" >> a.txt
+done
+done
+
+- name: Commit and Push Changes
+run: |
+git config --global user.name "github-actions[bot]"
+git config --global user.email "github-actions[bot]@users.noreply.github.com"
+git add *.ipa a.txt
+git commit -m "Auto signed IPA and updated a.txt"
+git pull --rebase origin ksign # Tránh lỗi conflict nếu a.txt bị sửa đổi cùng lúc
+git push origin ksign
