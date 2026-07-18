@@ -1,4 +1,0 @@
-Name: Aramco
-Link: https://ipaa.pages.dev/ksign/KAramco.ipa
-Bundleid: com.alone.aramco
-
