@@ -1,5 +1,4 @@
 
-
 name: Sign IPA Web Trigger
 
 on:
@@ -26,14 +25,14 @@ jobs:
           ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Install zsign (Biên dịch bằng CMake)
+      - name: Install zsign (Từ SignTools)
         run: |
           sudo apt-get update
           sudo apt-get install -y zip unzip curl libssl-dev build-essential cmake
-          git clone https://github.com/zhlynn/zsign.git
+          # Đổi sang dùng bản SignTools/zsign mới nhất và chuẩn nhất
+          git clone https://github.com/SignTools/zsign.git
           cd zsign
-          rm -rf build   # Xóa thư mục build cũ (nếu có) để tránh lỗi
-          mkdir build    # Tạo thư mục build mới
+          mkdir build
           cd build
           cmake ..
           make
