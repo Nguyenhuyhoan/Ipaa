@@ -43,31 +43,31 @@ jobs:
               return
             fi
 
-            # Lấy tên gốc của chứng chỉ
+            # Lấy tên gốc của chứng chỉ (VD: "Aramco Services Company")
             PROV_NAME=$(basename "$PROV_FILE" .mobileprovision)
             
+            # Thay dấu cách thành dấu gạch dưới cho tên file (VD: "Aramco_Services_Company")
+            PROV_NAME_NO_SPACE=$(echo "$PROV_NAME" | tr ' ' '_')
+            
             # --- XỬ LÝ BUNDLE ID ---
-            # 1. Chuyển thành chữ thường
-            # 2. Thay dấu cách ' ' thành dấu gạch dưới '_'
+            # Chuyển thành chữ thường và thay dấu cách thành dấu gạch dưới
             PROV_NAME_LOWER=$(echo "$PROV_NAME" | tr '[:upper:]' '[:lower:]' | tr ' ' '_')
             NEW_BUNDLE_ID="com.alone.$PROV_NAME_LOWER"
             
             # --- XỬ LÝ TÊN FILE IPA ---
-            # Thêm chữ K ở đầu
-            OUT_IPA="$OUT_DIR/K$PROV_NAME.ipa"
+            # Thêm chữ K ở đầu + Tên đã thay dấu cách thành _
+            OUT_IPA="$OUT_DIR/K$PROV_NAME_NO_SPACE.ipa"
             
             echo "Đang ký: $PROV_NAME | BundleID: $NEW_BUNDLE_ID"
             
             zsign -k "$P12_FILE" -p "1" -m "$PROV_FILE" -b "$NEW_BUNDLE_ID" -o "$OUT_IPA" "$IPA_PATH"
             
             # --- GHI FILE A.TXT ---
+            # Tên hiển thị vẫn giữ nguyên dấu cách cho đẹp
             echo "Name: $PROV_NAME" >> "$TXT_FILE"
             
-            # Xử lý khoảng trắng thành %20 cho link (Nhớ thêm chữ K vào tên file trên link)
-            SAFE_IPA_NAME=$(echo "K$PROV_NAME" | sed 's/ /%20/g')
-            
-            # Đổi domain sang ipaa.pages.dev
-            echo "Link: https://ipaa.pages.dev/ksign/$SAFE_IPA_NAME.ipa" >> "$TXT_FILE"
+            # Link tải bây giờ sạch sẽ, không cần %20 nữa vì đã dùng dấu _
+            echo "Link: https://ipaa.pages.dev/ksign/K$PROV_NAME_NO_SPACE.ipa" >> "$TXT_FILE"
             
             echo "Bundleid: $NEW_BUNDLE_ID" >> "$TXT_FILE"
             echo "" >> "$TXT_FILE"
