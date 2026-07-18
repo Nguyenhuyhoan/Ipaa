@@ -1,0 +1,4 @@
+Name: Qingdao
+Link: https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/main/ksign/Qingdao.ipa
+Bundleid: com.alone.qingdao
+
