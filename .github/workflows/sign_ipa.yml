@@ -1,3 +1,4 @@
+
 name: Sign IPA Web Trigger
 
 on:
@@ -21,15 +22,16 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v3
         with:
-          ref: main  # Trỏ về nhánh main
+          ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Install zsign
+      - name: Install zsign (Biên dịch từ mã nguồn)
         run: |
           sudo apt-get update
-          sudo apt-get install -y zip unzip curl
-          wget https://github.com/zhlynn/zsign/releases/download/v1.1.4/zsign_1.1.4_Linux_x86_64.zip
-          unzip zsign_1.1.4_Linux_x86_64.zip
+          sudo apt-get install -y zip unzip curl libssl-dev build-essential
+          git clone https://github.com/zhlynn/zsign.git
+          cd zsign
+          make
           sudo mv zsign /usr/local/bin/
           sudo chmod +x /usr/local/bin/zsign
 
@@ -69,7 +71,6 @@ jobs:
               zsign -k "$P12_FILE" -p "$P12_PASS" -m "$PROV" -b "$BUNDLE_ID" -o "$OUT_IPA" "$IPA_FILE"
 
               # Ghi vào file a.txt (Link - Tên IPA - BundleID)
-              # Link này trỏ đúng vào nhánh main và thư mục ksign
               LINK="https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/main/ksign/$OUT_IPA"
               echo "$LINK - $OUT_IPA - $BUNDLE_ID" >> a.txt
             done
