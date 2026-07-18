@@ -1,4 +1,4 @@
-Name: Qingdao
-Link: https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/main/ksign/Qingdao.ipa
-Bundleid: com.alone.qingdao
+Name: VIETNAM 2
+Link: https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/main/ksign/VIETNAM%202.ipa
+Bundleid: com.alone.vietnam 2
 
