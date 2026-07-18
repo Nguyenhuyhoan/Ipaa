@@ -1,5 +1,4 @@
 
-
 name: Sign IPA Web Trigger
 
 on:
@@ -18,7 +17,7 @@ on:
 
 jobs:
   sign:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-20.04 # BẮT BUỘC dùng 20.04 để tương thích hoàn hảo với zsign
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v3
@@ -26,26 +25,17 @@ jobs:
           ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Install zsign (Biên dịch chuẩn xác 100%)
+      - name: Install zsign (Bản chuẩn từ Github)
         run: |
           sudo apt-get update
           sudo apt-get install -y zip unzip curl libssl-dev build-essential
           
-          # Tải mã nguồn gốc
-          wget https://github.com/zhlynn/zsign/archive/refs/heads/master.zip -O zsign.zip
-          unzip zsign.zip
+          # Clone trực tiếp mã nguồn chuẩn (không dùng file zip để tránh thiếu file)
+          git clone https://github.com/zhlynn/zsign.git
+          cd zsign
           
-          # Đứng ở thư mục gốc của mã nguồn (zsign-master)
-          cd zsign-master
-          
-          # Xóa file Windows để tránh lỗi trên Linux
-          rm -f src/third-party/minizip/iowin32.c
-          
-          # Bước 1: Biên dịch thư viện C (zlib và minizip nằm trong src)
-          gcc -c -I./src/third-party/zlib -I./src/third-party/minizip -w -O3 src/third-party/minizip/*.c src/third-party/zlib/*.c
-          
-          # Bước 2: Biên dịch toàn bộ C++ (gom từ thư mục gốc và thư mục src)
-          g++ -I. -I./src -I./common -I./macho -I./openssl -I./src/third-party/minizip -w -O3 src/*.cpp common/*.cpp macho/*.cpp openssl/*.cpp *.o -lcrypto -o zsign
+          # Biên dịch bằng đúng lệnh gốc của tác giả
+          g++ *.cpp common/*.cpp macho/*.cpp openssl/*.cpp -lcrypto -O3 -o zsign
           
           # Cài đặt vào hệ thống
           sudo mv zsign /usr/local/bin/
