@@ -1,4 +1,4 @@
 Name: VIETNAM 2
-Link: https://raw.githubusercontent.com/Nguyenhuyhoan/Ipaa/main/ksign/VIETNAM%202.ipa
-Bundleid: com.alone.vietnam 2
+Link: https://ipaa.pages.dev/ksign/KVIETNAM%202.ipa
+Bundleid: com.alone.vietnam_2
 
