@@ -1,4 +1,4 @@
-Name: Aramco
-Link: https://ipaa.pages.dev/ksign/KAramco.ipa
-Bundleid: com.alone.aramco
+Name: BOC_International2
+Link: https://ipaa.pages.dev/ksign/KBOC_International2.ipa
+Bundleid: com.alone.boc_international2
 
