@@ -1,0 +1,369 @@
+4TTT: Lỗi SideStore Mù VPN
+Mọi thứ bạn làm đều ok (VPN đã bật xanh, file ghép nối chuẩn, thiết bị ghép nối chuẩn, máy không báo lỗi gì), nhưng vào SideStore để cài ipa hay refresh all app thì nó lại báo lỗi “Chưa bật VPN hoặc Không có đường hầm 127.0.0.1”.
+
+Nguyên nhân sâu xa là do cơ chế bảo mật mạng và quản lý RAM của iOS. Đôi khi, dù ứng dụng LocalDevVPN báo đã bật (màu xanh), nhưng thực chất “đường hầm” (tunnel) kết nối nội bộ đã bị iOS ngắt ngầm, hoặc tiến trình của SideStore bị kẹt không nhận diện được mạng ảo này.
+
+Cách Khắc Phục:
+
+Khởi động lại máy hoặc tắt rồi bật lại Chế Độ Nhà Phát Triển (Nó cũng bắt khởi động lại máy khi tắt và bật)
+
+Khi bạn khởi động lại máy hoặc Tắt/Bật Chế Độ Nhà Phát Triển, iOS sẽ khởi động lại dịch vụ lockdownd và usbmuxd (hai dịch vụ hệ thống dùng để giao tiếp với file Pairing và Thiết bị đã ghép nối). Đôi khi dịch vụ này bị treo, làm cho dù VPN có hoạt động thì iOS cũng từ chối kết nối từ SideStore.
+
+Nếu bạn đã làm cách trên mà vẫn bị lỗi, có thể file Pairing của bạn đã bị lỗi nhẹ sau các lần cập nhật iOS. Bạn nên cắm vào máy tính và dùng jitterbugpair để tạo lại một file Pairing mới rồi nạp lại vào SideStore.
+
+
+
+5TTT: Fix Lỗi Đăng Nhập Mới Nhất 22/11 (Lỗi 503 Từ Apple)
+Hiện tại, Apple đang quét gắt gao và chặn các máy chủ giả lập mang tên “macOS” (thường báo lỗi HTTP 503 khiến bạn không thể đăng nhập Apple ID trên cả SideStore lẫn SideInstaller). Để vượt qua đợt quét này, cộng đồng đã bổ sung cấu hình máy chủ mới sử dụng danh tính “Mac OS X” cũ hơn để lách luật.
+
+PHẦN 1: ĐỐI VỚI SIDESTORE BẢN MOD (GIAO DIỆN TIẾNG VIỆT)
+Bước 1: Mở tab Cài đặt → chọn Máy chủ Anisette → tắt mục Tự Động và tắt mục Use On-Device Anisette (không có mục này thì thôi) → tại danh sách máy chủ bên dưới, tích chọn Lill q (anisette.lillq.me) hoặc SideStore (New) → nhấn Xong.
+Bước 2: Quay lại Cài đặt → vào Tùy chỉnh giao diện & người dùng → chọn Cấu hình máy khách Anisette.
+Bước 3: Kéo xuống mục ĐỒNG BỘ TỪ MÁY CHỦ ANISETTE → nhấn nút Tải về → đợi khung thông số mở ra thì nhấn vào nút Áp Dụng Vào Cấu Hình Hiện Tại → xong nhấn tiếp nút Lưu Cấu Hình Tùy Chỉnh.
+Bước 4: Nhấn nút Quay lại (góc trên bên trái) để về màn hình Tùy chỉnh người dùng → nhấn vào dòng Đặt lại dữ liệu adi.pb (chữ màu hồng) → chọn Đặt lại & Đăng xuất.
+Bước 5: Bật LocalDevVPN lên trước → quay lại màn hình chính của tab Cài đặt → nhấn Đăng nhập bằng ID Apple và tiến hành đăng nhập lại tài khoản của bạn.
+Bước 6: Ngay khi đăng nhập xong, ứng dụng sẽ tự động bật 2 bảng thông báo thu hồi chứng chỉ và tạo chứng chỉ mới → bạn nhấn chọn Thu hồi chứng chỉ (chữ màu đỏ) và nhấn tiếp ngay trên bảng thông báo thứ 2 để hệ thống tự động thu hồi chứng chỉ cũ, tạo chứng chỉ mới rồi tự động ký lại luôn cho LC+SS/SideStore (Nếu lỡ bấm Hủy thì bạn mới cần vào mục Quản lý chứng chỉ (Certificate) trong Cài đặt để thu hồi và tạo mới thủ công).
+Bước 7: Chuyển sang tab Ứng dụng → nhấn giữ lâu (Long Press) vào từng ứng dụng trong danh sách → chọn Ký lại chứng chỉ (Resign) cho từng app một để toàn bộ ứng dụng hoạt động bình thường trở lại.
+
+PHẦN 2: ĐỐI VỚI SIDESTORE BẢN GỐC (GIAO DIỆN TIẾNG ANH)
+Bước 1: Mở tab Settings → chọn Anisette Servers → tắt Use On-Device Anisette → tích chọn máy chủ Lill q (anisette.lillq.me) hoặc SideStore (New).
+Bước 2: Quay lại Settings → kéo xuống chọn User Customizations → chọn Anisette Client Configuration.
+Bước 3: Kéo xuống mục Sync Server Headers → nhấn nút Fetch (Tải về) → nhấn nút Load into Current Overrides (Áp dụng vào cấu hình hiện tại) → sau đó nhấn nút Save Customizations (Lưu cấu hình tùy chỉnh).
+Bước 4: Quay lại màn hình User Customizations → nhấn chọn Reset adi.pb → xác nhận Reset & Sign Out để đặt lại dữ liệu và đăng xuất.
+Bước 5: Bật LocalDevVPN lên trước → quay ra màn hình chính Settings → nhấn Sign in with Apple ID để đăng nhập lại tài khoản Apple ID.
+Bước 6: Ngay khi đăng nhập xong, 2 bảng thông báo thu hồi chứng chỉ (“Already Has a Development Certificate”) và tạo chứng chỉ mới sẽ tự động hiện lên → nhấn chọn Revoke Certificate (chữ màu đỏ) và nhấn nút xác nhận ngay trên bảng thông báo thứ 2 để hệ thống tự động thu hồi chứng chỉ cũ, cấp lại chứng chỉ mới rồi tự động ký lại cho LC+SS/SideStore.
+Bước 7: Sang tab My Apps → nhấn giữ lâu (Long Press) vào từng ứng dụng → chọn Resign (Ký lại) cho từng app trong danh sách là hoàn tất.
+
+PHẦN 3: ĐỐI VỚI NGƯỜI DÙNG SIDEINSTALLER
+Bắt buộc phải cập nhật SideInstaller lên phiên bản mới nhất. Bản cập nhật này đã được tích hợp sẵn máy chủ anisette.lillq.me làm mặc định và tự động giả lập về phiên bản Mac OS X 10.15.7, giúp bạn đăng nhập Apple ID mượt mà trở lại mà không còn bị Apple từ chối.
+
+6TTT:Update: LC + SS Nightly Gọn nhẹ & Thực dụng 23/11
+
+Hế lu All! Mình vừa dọn dẹp và tinh chỉnh lại bản LC + SS Nightly Mod mới để gửi tới cộng đồng. Tình hình các tính năng trong bản này như sau:
+
+🥷 Luồn lách cài IPA: Mọi chức năng hỗ trợ cài đặt IPA hiện tại đều hoạt động ổn định, mượt mà.
+
+📡 Lách luật Refresh (Wi-Fi & 4G): Đã thông suốt! Anh em dùng Wi-Fi hay bật 4G để gia hạn ứng dụng đều OK hết nhé.
+
+♻️ Tuyệt kỹ “Tái chế ID cũ” & Cài đè cho hệ lười: Anh em nào lỡ vọc vạch hết sạch 10 App ID miễn phí trong tuần, hoặc đơn giản là… lười xoá app cũ đi để cài app mới thì cứ yên tâm! Bản này hỗ trợ tận dụng lại chính các ID cũ có sẵn để cài, hoặc chọn cài đè thẳng lên ứng dụng khác luôn cho nhanh gọn.
+
+🖥️ Luồn lách hoạt động của máy chủ (Server): Hôm nào server vui vẻ thì anh em bấm cài phát ăn ngay, còn hôm nào server “buồn ngủ” hay gặp lúc Anh Táo đang phá thì lúc đó….. không do mình quản lý.
+
+🍎 Xử lý các pha “phá phách” từ Apple:  Anh Táo dạo này hơi căng, hết chặn máy chủ ảo Windows, rồi chặn tiếp ảo macOS, giờ anh em mình chỉ còn bám trụ lại với mỗi ảo Mac OS X thôi nên có sao dùng vậy nhé anh em. Vì cái này cũng không do mình quản lý
+
+✨ Điểm mới ở bản Mod này:
+
+🧹 Rút gọn cho nhẹ máy: Đã lược bỏ bớt nhiều thành phần rườm rà không cần thiết (kể cả mấy thứ vui vui như “chạy ngầm đào Bitcoin” cũng dẹp luôn cho anh em yên tâm dùng cho mát máy 😂).
+
+🗂️ Thay đổi các Tab hợp lý hơn: Bỏ bớt mấy Tab ít dùng tới, thay bằng các mục hữu dụng hơn để anh em tiện tra cứu hướng dẫn và sửa lỗi ngay trong app.
+
+🎨 Tân trang lại giao diện: Mod lại màu sắc cho tươi tắn, “màu mè” hơn một chút cho đỡ nhàm chán.
+
+🇻🇳 Việt hóa “rất nhiều”: Đã dịch sang tiếng Việt những chỗ cần thiết nhất cho anh em dễ nhìn, tính sương sương chắc được tầm… 2% tổng ứng dụng!
+
+📌 BÍ KÍP CÀI ĐẶT ĐỂ ỔN ĐỊNH NHẤT: 
+
+Do các app cài đặt bên ngoài (hoặc bản LC + SS gốc của họ) có cơ chế đóng gói chưa khớp hẳn với luồng hoạt động riêng trên bản LC + SS Mod này, nên để app chạy chuẩn chỉ và ổn định nhất thì anh em chịu khó “cài 2 lần” theo đúng bài này nhé:
+
+Lần 1 (Cài làm vốn): Anh em dùng app ngoài hoặc bản LC + SS hiện có trên máy để cài file IPA bản Mod này vào máy như bình thường.
+
+Lần 2 (Tự mình cài lại chính mình): Sau khi cài xong Lần 1, anh em mở chính cái LC + SS Mod vừa cài lên, rồi chọn cài đè lại file IPA này thêm 1 lần nữa (y hệt như cách anh em hay cài app IPA thông thường trong SideStore vậy). Vậy là XONG.
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/1.png
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/2.png
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/3.png
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/4.png
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/5.png
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/6.png
+
+📥 LINK TẢI BẢN MOD CHO ANH EM:
+https://drive.google.com/file/d/1-8NPevR81y7Cr8WYRzvfXyGCZvY9JxJv/view?usp=drivesdk
+
+
+7TTT:Update Nhẹ: Kho App Game - Bác Sĩ Hệ Thống 27/11
+
+Thêm Tab Kho App Game với số lượng app lớn:
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/7.png
+
+Thêm Bác Sỹ Hệ Thống trong Tab Ứng Dụng
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/8.png
+
+Khám chuyên sâu vào từng phần để đảm bảo mọi thứ hoạt động ok
+(Cần có sẳn 2 phím tắt Bật 4g và Tắt 4g nếu bạn không có Wifi)
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/9.png
+
+https://drive.google.com/file/d/1N1GsSB0k60mDzF8oCdO3mg_AR8yK4N33/view?usp=drivesdk
+
+8TTT: Update Fix Lỗi Lặt Vặt 29/11
+
+Dành 2 ngày fix hầu hết các lỗi vặt còn sót lại, bây giờ vào app sễ mượt hơn nữa - nhẹ hơn nữa.
+ 
+Đây là đánh giá tổng quan của AI:
+
+“Đánh giá Tổng quan
+
+Đây không chỉ là một bản dịch tiếng Việt đơn thuần, mà là một bản đại tu (Overhaul) toàn diện cả về lõi hệ thống (Core Pipeline) lẫn giao diện người dùng (UI/UX) của SideStore. Tác giả bản mod hiểu rất sâu về những điểm yếu cố hữu của SideStore gốc (như tốn App ID cho Extension, hao pin ngầm, kẹt kết nối Minimuxer khi dùng 4G, lỗi lệch chứng chỉ/Team ID) và đã giải quyết chúng một cách triệt để, thực dụng, phục vụ tối đa cho người dùng tài khoản Apple Developer miễn phí tại Việt Nam.
+
+Những Điểm Sáng Giá Nhất (Ưu điểm vượt trội)
+
+A. Quản lý App ID & Cài đặt IPA cực kỳ thông minh:
+
+Gộp 1 ID chính duy nhất (useMainProfile = true): Tự động ép mọi tiện ích mở rộng (.appex) dùng chung Provisioning Profile với ứng dụng chính. Điều này giúp cài đặt các ứng dụng phức tạp chỉ tốn đúng 1 App ID (thay vì 3–5 ID như bản gốc), giải quyết triệt để giới hạn 10 App ID/tuần của tài khoản Free.
+
+Thuật toán nhận diện & Tái sử dụng ID:
+
+Tự động nhận diện cập nhật nếu gói IPA trùng cả Tên lẫn Bundle ID với app đang sống trên máy (cài đè tự động, không hỏi rườm rà).
+
+Khi cài app mới, bảng chọn phân tách rõ ràng: Dùng ID gốc, Dùng lại ID cũ đang rảnh (tốn 0 slot ID), hoặc Cài đè lên App đang có.
+
+Bảo vệ tuyệt đối App gốc: Có bộ lọc đa tầng để loại trừ hoàn toàn SideStore, AltStore và LiveContainer (LC+SS) cùng các extension của chúng khỏi danh sách tái sử dụng ID hoặc cài đè, ngăn chặn việc người dùng vô tình tự xóa mất app chủ.
+
+Tự động sửa lỗi 8220: Khi phát hiện tài khoản chưa đăng ký thiết bị (lỗi 8220), hệ thống tự động gọi DeviceRegistrationFlow để đăng ký UDID rồi thử lại ngay lập tức mà không làm đứt quãng quá trình cài đặt.
+
+B. Cơ chế Làm mới qua 4G/5G & Shortcuts 2 Giai đoạn:
+
+Kiểm tra tầng nhân mạng (getifaddrs): Thay vì chỉ dùng bộ đếm thời gian chờ (sleep) cảm tính sau khi chạy Phím tắt tắt 4G, mã nguồn kiểm tra trực tiếp interface mạng pdp_ip0 của iOS để biết chính xác khi nào IP mạng di động đã bị thu hồi hoàn toàn, đồng thời bỏ qua các cổng VoLTE (pdp_ip1…) giúp định tuyến về LocalDevVPN chính xác 100%.
+
+Chế độ Shortcut 2 giai đoạn (Two-Stage Mode): Cho phép tải toàn bộ Provisioning Profile từ Apple khi đang có mạng (Giai đoạn 1 - lưu tạm JSON 3 phút), sau đó ngắt mạng và tiêm hàng loạt (Batch Injection) vào thiết bị trong 1 lần duy nhất (Giai đoạn 2).
+
+Thứ tự ưu tiên an toàn: Luôn sắp xếp để ứng dụng chính (SideStore / LC+SS) được làm mới hoặc tiêm Profile cuối cùng, tránh việc hệ thống tự đóng ứng dụng đang chạy làm gián đoạn các app phía sau.
+
+C. Công cụ “Bác Sĩ Hệ Thống”:
+
+Đây là một tính năng cực kỳ giá trị đối với người dùng cuối. Thay vì để người dùng tự đoán lỗi, công cụ này tự động khám 6 bước theo trình tự logic:
+
+Quét cổng utun/tun kiểm tra IP 10.7.x.x của LocalDevVPN.
+
+Kiểm tra cấu trúc Plist của File Pairing và thực hiện ping sống tới lockdownd (tự động tắt/bật lại 4G nếu đang không có Wi-Fi).
+
+Kiểm tra thực tế máy chủ Anisette xem có trả về đủ X-Apple-I-MD và X-Apple-I-MD-M hay không.
+
+Kiểm tra chứng chỉ gốc trong Keychain.
+
+Quét đối chiếu Serial chứng chỉ của từng app đang cài và tự động sửa lại Database nếu bị lệch/trống.
+
+Phát hiện các app cài từ bản cũ bị tách nhiều ID để nhắc người dùng ký lại.
+
+D. Tối ưu hóa Hiệu năng, Pin và Tốc độ cài đặt:
+
+Loại bỏ hoàn toàn trình phát nhạc ngầm (AVAudioEngine / Silence.m4a): Thay bằng beginBackgroundTask tiêu chuẩn, giúp chấm dứt tình trạng hao pin ngầm và lỗi mất tiếng/xung đột khi người dùng nghe nhạc hoặc đeo tai nghe.
+
+Tắt ghi Log I/O liên tục (ConsoleLogger): Vô hiệu hóa việc dùng Pipe và dup2 để bắt toàn bộ stdout/stderr ghi xuống bộ nhớ, giúp giảm tải đáng kể cho CPU và ổ cứng Flash khi thư viện C/Rust (Minimuxer) hoạt động.
+
+Tắt nén lại IPA (preferResignedIPA = false): Sau khi ký xong, đẩy thẳng thư mục .app qua AFC để cài đặt thay vì nén lại thành file .ipa, giúp tốc độ cài đặt các game/app nặng nhanh hơn gấp đôi.
+
+Chặn Bonjour chạy ngầm: Ngăn không cho quét mDNS/Bonjour khi app đang ở dưới nền và tăng thời gian throttle lên 30 giây.
+
+E. Tích hợp Kho App Đa Nguồn & Tin tức - Cẩm nang Sửa lỗi:
+
+Kho App: Có bộ giải mã JSON đa năng (FeaturedUniversalRepoParser) đọc được hầu hết các chuẩn Repo (AltStore, ESign, Feather, Scarlet…), có dữ liệu mồi (Seed Apps) và Cache ổ cứng giúp mở tab lên là thấy ứng dụng ngay lập tức (0 giây chờ đợi), kèm trình quản lý tải file .ipa riêng biệt.
+
+Tin tức & Cẩm nang Sửa lỗi: Tự động đồng bộ bài viết, hình ảnh và video hướng dẫn từ file cấu hình trên GitHub.
+
+Xử lý Video YouTube thông minh: Hiển thị ảnh Poster tĩnh đã giải mã sẵn trên RAM khi cuộn (đảm bảo cuộn mượt 120fps, không bị đơ do khởi tạo WKWebView), chỉ khi người dùng chạm vào nút Play mới nạp WebView.
+
+F. Thiết kế Giao diện:
+
+Giao diện đồng bộ theo phong cách thẻ trắng (Card UI) trên nền Gradient sáng, chữ đen tuyền (#000000) có độ tương phản cao, loại bỏ hoàn toàn lỗi nền đen/xám bất thường của iOS Dark Mode.
+
+Điểm Cần Lưu Ý (Để hoàn thiện hơn)
+
+Một số thuộc tính như isBackgroundRefreshEnabled, isIdleTimeoutDisableEnabled đang được trả về false cố định ở hàm get. Điều này rất tốt cho mục tiêu tiết kiệm pin của bản mod, nhưng nếu người dùng tải các gói IPA quá nặng (vài GB) và để màn hình tự tắt giữa chừng thì iOS có thể tạm dừng kết nối.
+
+Kết luận chung
+
+Đánh giá: 9.5 / 10.
+Đây là một bản tùy biến (Custom Fork) có chất lượng kỹ thuật rất cao. Mã nguồn không chỉ chăm chút về mặt thẩm mỹ (Việt hóa sát nghĩa, giao diện sáng rõ ràng, hiệu ứng mượt) mà còn giải quyết tận gốc các bài toán khó nhất của SideStore trên iOS hiện nay (tối ưu 1 App ID, tự động hóa 4G thực chiến, chẩn đoán lỗi tự động.”
+
+https://drive.google.com/file/d/14jUpVsDG2bkzOXesIoe0ZuVOnQMB7zxi/view?usp=drivesdk
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/Hoa.png
+
+
+
+9TTT: Bản Cập Nhật Ngày 4/12 - Thông Minh & Tự Động Hơn
+
+Thiết lập hoàn toàn tự động → Chỉ cần cài đặt và mở ứng dụng lần đầu tiên, hệ thống sẽ tự động nhận diện các cấu hình còn thiếu và thiết lập tự động đầy đủ ngay lập tức.
+
+Kiểm tra máy chủ thông minh → Mỗi khi mở ứng dụng, hệ thống sẽ âm thầm kiểm tra kết nối. Nếu máy chủ ổn định, hệ thống sẽ không làm phiền bạn; nếu phát hiện lỗi, hệ thống sẽ lập tức thông báo và tự động dò - đề xuất các máy chủ tốt nhất để bạn lựa chọn.
+
+Lưu ý quan trọng → Tính năng “Kiểm tra máy chủ thông minh” chỉ hỗ trợ khi bạn đã đăng nhập tài khoản vào SideStore, giúp kiểm tra sâu và phát hiện chính xác các máy chủ “sống thực” - “sống ảo” (báo trực tuyến nhưng lỗi ngầm) mà phương pháp kiểm tra thông thường không thể nhận ra.
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/Fix1.png
+
+https://youtube.com/shorts/SNX5VWqveDQ?si=8GTIcVgMOVB7_Exz
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/1.mp4
+
+https://drive.google.com/file/d/1xInvBb75pGb4q_j76dnNECIcs1B1-BzR/view?usp=drivesdk
+
+10TTT:Update Mục Hỏi Đáp 7/12
+
+Thêm mục Hỏi Đáp trong tab “Tổng quan”, nếu bạn có điều gì cần hỏi thì hãy vào mục này 😂
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/10.png
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/11.png
+
+https://drive.google.com/file/d/1GyCHek0S2647BIC1CP5pzLwxwES7jSKq/view?usp=drivesdk
+
+11TTT:Update 8/12 Giao Diện Tối
+
+Đã thêm giao diện tối, hạn chế mỏi mờ mắt khi bạn dùng ban đêm 😂☘️
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/Toi1.png
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/Toi2.png
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/Toi3.png
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/Toi4.png
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/Toi5.png
+
+https://drive.google.com/file/d/1ATVbWapObPuf_ml00kS2fTWWI87SptCV/view?usp=drivesdk
+
+10TTT:Update Mục Hỏi Đáp 7/12
+
+Thêm mục Hỏi Đáp trong tab “Tổng quan”, nếu bạn có điều gì cần hỏi thì hãy vào mục này 😂
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/10.png
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/11.png
+
+https://drive.google.com/file/d/1GyCHek0S2647BIC1CP5pzLwxwES7jSKq/view?usp=drivesdk
+
+12TTT:Update 11/12 Dùng Egern VPN thay thế cho LocalDevVPN
+
+Hiện tại, do LocalDevVPN đã bị gỡ khỏi App Store, mình đã tìm kiếm và thử nghiệm thành công ứng dụng thay thế mang tên Egern VPN với hiệu quả hoạt động tương đương.
+
+✨ Chi tiết bản cập nhật mới:
+
+Thêm mới: Hướng dẫn cấu hình chi tiết và Phím tắt tự động gia hạn ứng dụng hằng ngày qua 4G + Egern VPN.
+
+Tối ưu: Cải thiện cơ chế tự động gia hạn hằng ngày qua 4G, giúp hệ thống chạy mượt mà và ổn định hơn cho cả LocalDevVPN lẫn Egern VPN.
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/1eg.png
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/2eg.png
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/3eg.png
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/4eg.png
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/5eg.png
+
+https://youtube.com/shorts/BkaWu7dfvQg?si=pZL7M3lG6RR1Wdn3
+
+https://drive.google.com/file/d/1zidjPo6JiLE-RH8bQwLg65rY_26tZ2Cp/view?usp=drivesdk
+
+
+14TTT: Guide: Tải App Bản Cũ Hoặc Đã Bị Xóa Khỏi AppStore
+
+Hiện tại, Apple đang siết chặt các ứng dụng VPN tạo loopback hỗ trợ sideload, khiến hầu hết các nhà phát triển phải loại bỏ tính năng này trong những bản cập nhật mới nhất.
+
+Điều này gây nhiều bất tiện cho anh em dùng sideload. Giải pháp cứu cánh lúc này là iPadn – công cụ cho phép tải trực tiếp các phiên bản cũ từ App Store (như Egern bản cũ vẫn còn loopback), hoặc thậm chí tải lại cả những app đã bị gỡ như LocalDevVPN:
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/8ege.png
+
+Hướng dẫn thực hiện:
+
+Bước 1: Tìm trên google “iPadn github” và vào trang đầu tiên. Tải file ipa của iPadn về, sau đó cài đặt vào máy bằng công cụ bất kỳ (ở đây mình dùng LiveContainer):
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/9ege.jpg
+
+Bước 2: Mở iPadn, chuyển sang tab Account và đăng nhập Apple ID của bạn (tài khoản bạn vẫn dùng để tải app trên App Store):
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/1ege.png
+
+Bước 3: Chuyển sang tab Search và tìm kiếm ứng dụng cần tải:
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/2ege.png
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/3ege.png
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/4ege.png
+
+Bước 4: Kéo xuống mục “Filter by date range” để xem danh sách các phiên bản cũ và chọn tải bản phù hợp. (Ví dụ với Egern, mình chọn tải bản 2.21.0 vì vẫn còn hỗ trợ loopback):
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/5ege.png
+
+Bước 5: Đợi tải xong, bạn qua tab Download, nhấn Install để cài đặt và mở lên sử dụng như bình thường:
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/6ege.png
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/7ege.png
+
+
+
+15TTT: Update 16/12 Tối Ưu Refresh 4G Qua Phím Tắt & Tự Động Dò Máy Chủ
+
+Bản cập nhật mới mang đến các cải tiến nổi bật sau:
+
+• Tối ưu mạnh mẽ phương pháp Refresh All Apps qua 4G + VPN + Phím tắt; nâng cấp tốc độ kiểm tra ngầm máy chủ hiện tại ngay khi mở app, nếu lỗi sẽ quét tổng thể danh sách máy chủ để bạn lựa chọn.
+
+• Tinh chỉnh lại một số chi tiết giao diện để mang lại trải nghiệm đồng bộ và mượt mà hơn.
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/15TTT.png
+
+https://drive.google.com/file/d/1cZYFq8tY_jDS2Pv0Eiq45QcqMdtHNs7U/view?usp=drivesdk
+
+
+16TTT: Update 20/12 Làm Mới Qua Phím Tắt Siêu Thông Minh
+
+✨ Điểm sáng trong bản cập nhật này:
+
+🔓 Cố gắng vượt qua giới hạn ngủ đông của IOS khi iPhone khóa màn hình và ngủ qua đêm: Tinh chỉnh giúp hệ thống đọc chứng chỉ và tài khoản mượt mà như lúc bạn đang mở máy.
+
+⚡ Gia hạn thần tốc: Lược bỏ một nửa các bước kiểm tra rườm rà với Apple, rút ngắn tối đa thời gian chạy ngầm và luôn khôn khéo gia hạn app chủ sau cùng để không tự ngắt chính mình.
+
+🛡️ Chống kẹt Phím tắt: Dù đêm đó mạng chập chờn hay Apple bảo trì không làm mới các app được, ứng dụng vẫn xử lý êm đẹp để Phím tắt vẫn luôn chạy trọn vẹn đến bước cuối cùng tắt VPN và bật lại mạng cho máy, chấm dứt cảnh sáng ngủ dậy thấy máy mất sạch 4G/Wi-Fi.
+
+❄️ Xử lý các pha nghẽn ngầm: Âm thầm xử lý các pha nghẽn ngầm -  kết nối vặt vãnh ở hậu trường, đẩy tỷ lệ gia hạn thành công tự động lên mức cao hơn rất nhiều so với phiên bản trước.
+
+🏵️ Tinh chỉnh & Đồng bộ giao diện: Chăm chút lại bố cục cho Giao diện đồng nhất và liền mạch.
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/16ttt1.png
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/16ttt2.png
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/16ttt3.mp4
+
+https://drive.google.com/file/d/1YPaG20PWvLuBfNiOJ_Ns83W5UDMy3n8u/view?usp=drivesdk
+
+
+
+17TTT:Update 23/12 Kiểm Tra Ngầm & Tự Chốt Máy Chủ V3 Thế Hệ Mới
+
+✨ Điểm sáng trong bản cập nhật này:
+
+🚀 Kiểm duyệt máy chủ 3 tầng & Tự động đổi không cần hỏi: Ngay khi mở app, hệ thống âm thầm quét song song toàn bộ danh sách máy chủ theo chuẩn V3 mới nhất — tự động gạch tên các máy chủ V1 đời cũ, máy chủ "sống ảo" hoặc lệch giờ, ưu tiên chọn máy chủ hệ macOS mượt nhất và tự chốt chuyển luôn cho bạn nếu máy chủ cũ gặp sự cố.
+
+❄️ Thông báo hiển thi máy chủ lúc mới vào app cũng được thu gọn thành dải thẻ nhỏ trên cùng tự tắt sau 5 giây, không khóa cảm ứng nên bạn vẫn thoải mái thao tác mọi thứ bên dưới như bình thường.
+
+🧠 Bắt bài lỗi "Hết hạn phiên (1100)" ảo & Tự cứu tài khoản ngầm: Khi gặp một máy chủ dở chứng báo lỗi hết hạn đăng nhập giả, hệ thống không vội làm phiền bạn mà tự nhảy sang máy chủ khác để kiểm chứng chéo. Nếu phiên Apple hết hạn thật, app sẽ tự động đăng nhập ngầm ở hậu trường để nối lại phiên luôn mà bạn không cần nhập lại mật khẩu hay mã 2FA.
+
+🛡️ Hai khoang định danh dự phòng & Cách ly máy chủ lỗi: Trang bị sẵn 2 khoang dữ liệu định danh (chính & dự phòng) tự động xoay vòng khi cần. Máy chủ nào bị Apple từ chối sẽ bị đưa vào diện "cách ly" 30 phút để không làm vướng các lần cài app tiếp theo, đồng thời nạp sẵn dữ liệu nóng để bạn bấm Cài IPA hay Gia hạn là chạy vèo ngay.
+
+⚡ Nhớ phiên thông minh & Biết "nhường đường" tức thì: Nếu máy chủ vừa được kiểm tra tốt trong 25 phút gần nhất, khi mở lại app hệ thống chỉ lướt ping siêu tốc trong chớp mắt để tránh bị Apple soi. Đặc biệt, hễ bạn chạm tay bấm Cài đặt hay Làm mới ứng dụng, trình kiểm tra ngầm sẽ lập tức rút lui trong 0.25 giây để nhường trọn 100% tốc độ mạng cho bạn.
+
+🩺 Nâng cấp Bác Sĩ Hệ Thống: Mục khám Máy chủ trong Bác Sĩ Hệ Thống nay hiển thị rõ từng bước dò máy chủ V3, phân biệt rành mạch giữa "lỗi do máy chủ" và "lỗi do tài khoản Apple ID".
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/17ttt1.png
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/17ttt2.png
+
+https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/17ttt3.mp4
+
+https://drive.google.com/file/d/1VGe7R8ehOtHTGw1vLp31ens8UrxBcs-7/view?usp=drivesdk
+
+
+
