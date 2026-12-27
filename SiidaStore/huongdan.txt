@@ -11,8 +11,6 @@ Khi bạn khởi động lại máy hoặc Tắt/Bật Chế Độ Nhà Phát Tr
 
 Nếu bạn đã làm cách trên mà vẫn bị lỗi, có thể file Pairing của bạn đã bị lỗi nhẹ sau các lần cập nhật iOS. Bạn nên cắm vào máy tính và dùng jitterbugpair để tạo lại một file Pairing mới rồi nạp lại vào SideStore.
 
-
-
 5TTT: Fix Lỗi Đăng Nhập Mới Nhất 22/11 (Lỗi 503 Từ Apple)
 Hiện tại, Apple đang quét gắt gao và chặn các máy chủ giả lập mang tên “macOS” (thường báo lỗi HTTP 503 khiến bạn không thể đăng nhập Apple ID trên cả SideStore lẫn SideInstaller). Để vượt qua đợt quét này, cộng đồng đã bổ sung cấu hình máy chủ mới sử dụng danh tính “Mac OS X” cũ hơn để lách luật.
 
@@ -61,7 +59,7 @@ Hế lu All! Mình vừa dọn dẹp và tinh chỉnh lại bản LC + SS Nightl
 
 🇻🇳 Việt hóa “rất nhiều”: Đã dịch sang tiếng Việt những chỗ cần thiết nhất cho anh em dễ nhìn, tính sương sương chắc được tầm… 2% tổng ứng dụng!
 
-📌 BÍ KÍP CÀI ĐẶT ĐỂ ỔN ĐỊNH NHẤT: 
+📌 BÍ KÍP CÀI ĐẶT ĐỂ ỔN ĐỊNH NHẤT:
 
 Do các app cài đặt bên ngoài (hoặc bản LC + SS gốc của họ) có cơ chế đóng gói chưa khớp hẳn với luồng hoạt động riêng trên bản LC + SS Mod này, nên để app chạy chuẩn chỉ và ổn định nhất thì anh em chịu khó “cài 2 lần” theo đúng bài này nhé:
 
@@ -69,43 +67,42 @@ Lần 1 (Cài làm vốn): Anh em dùng app ngoài hoặc bản LC + SS hiện c
 
 Lần 2 (Tự mình cài lại chính mình): Sau khi cài xong Lần 1, anh em mở chính cái LC + SS Mod vừa cài lên, rồi chọn cài đè lại file IPA này thêm 1 lần nữa (y hệt như cách anh em hay cài app IPA thông thường trong SideStore vậy). Vậy là XONG.
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/1.png
+https://ipaa.pages.dev/SiidaStore/Pic/1.png
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/2.png
+https://ipaa.pages.dev/SiidaStore/Pic/2.png
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/3.png
+https://ipaa.pages.dev/SiidaStore/Pic/3.png
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/4.png
+https://ipaa.pages.dev/SiidaStore/Pic/4.png
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/5.png
+https://ipaa.pages.dev/SiidaStore/Pic/5.png
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/6.png
+https://ipaa.pages.dev/SiidaStore/Pic/6.png
 
 📥 LINK TẢI BẢN MOD CHO ANH EM:
 https://drive.google.com/file/d/1-8NPevR81y7Cr8WYRzvfXyGCZvY9JxJv/view?usp=drivesdk
-
 
 7TTT:Update Nhẹ: Kho App Game - Bác Sĩ Hệ Thống 27/11
 
 Thêm Tab Kho App Game với số lượng app lớn:
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/7.png
+https://ipaa.pages.dev/SiidaStore/Pic/7.png
 
 Thêm Bác Sỹ Hệ Thống trong Tab Ứng Dụng
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/8.png
+https://ipaa.pages.dev/SiidaStore/Pic/8.png
 
 Khám chuyên sâu vào từng phần để đảm bảo mọi thứ hoạt động ok
 (Cần có sẳn 2 phím tắt Bật 4g và Tắt 4g nếu bạn không có Wifi)
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/9.png
+https://ipaa.pages.dev/SiidaStore/Pic/9.png
 
 https://drive.google.com/file/d/1N1GsSB0k60mDzF8oCdO3mg_AR8yK4N33/view?usp=drivesdk
 
 8TTT: Update Fix Lỗi Lặt Vặt 29/11
 
 Dành 2 ngày fix hầu hết các lỗi vặt còn sót lại, bây giờ vào app sễ mượt hơn nữa - nhẹ hơn nữa.
- 
+
 Đây là đánh giá tổng quan của AI:
 
 “Đánh giá Tổng quan
@@ -185,9 +182,7 @@ Kết luận chung
 
 https://drive.google.com/file/d/14jUpVsDG2bkzOXesIoe0ZuVOnQMB7zxi/view?usp=drivesdk
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/Hoa.png
-
-
+https://ipaa.pages.dev/SiidaStore/Pic/Hoa.png
 
 9TTT: Bản Cập Nhật Ngày 4/12 - Thông Minh & Tự Động Hơn
 
@@ -197,11 +192,11 @@ Kiểm tra máy chủ thông minh → Mỗi khi mở ứng dụng, hệ thống 
 
 Lưu ý quan trọng → Tính năng “Kiểm tra máy chủ thông minh” chỉ hỗ trợ khi bạn đã đăng nhập tài khoản vào SideStore, giúp kiểm tra sâu và phát hiện chính xác các máy chủ “sống thực” - “sống ảo” (báo trực tuyến nhưng lỗi ngầm) mà phương pháp kiểm tra thông thường không thể nhận ra.
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/Fix1.png
+https://ipaa.pages.dev/SiidaStore/Pic/Fix1.png
 
 https://youtube.com/shorts/SNX5VWqveDQ?si=8GTIcVgMOVB7_Exz
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/1.mp4
+https://ipaa.pages.dev/SiidaStore/Pic/1.mp4
 
 https://drive.google.com/file/d/1xInvBb75pGb4q_j76dnNECIcs1B1-BzR/view?usp=drivesdk
 
@@ -209,9 +204,9 @@ https://drive.google.com/file/d/1xInvBb75pGb4q_j76dnNECIcs1B1-BzR/view?usp=drive
 
 Thêm mục Hỏi Đáp trong tab “Tổng quan”, nếu bạn có điều gì cần hỏi thì hãy vào mục này 😂
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/10.png
+https://ipaa.pages.dev/SiidaStore/Pic/10.png
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/11.png
+https://ipaa.pages.dev/SiidaStore/Pic/11.png
 
 https://drive.google.com/file/d/1GyCHek0S2647BIC1CP5pzLwxwES7jSKq/view?usp=drivesdk
 
@@ -219,15 +214,15 @@ https://drive.google.com/file/d/1GyCHek0S2647BIC1CP5pzLwxwES7jSKq/view?usp=drive
 
 Đã thêm giao diện tối, hạn chế mỏi mờ mắt khi bạn dùng ban đêm 😂☘️
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/Toi1.png
+https://ipaa.pages.dev/SiidaStore/Pic/Toi1.png
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/Toi2.png
+https://ipaa.pages.dev/SiidaStore/Pic/Toi2.png
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/Toi3.png
+https://ipaa.pages.dev/SiidaStore/Pic/Toi3.png
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/Toi4.png
+https://ipaa.pages.dev/SiidaStore/Pic/Toi4.png
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/Toi5.png
+https://ipaa.pages.dev/SiidaStore/Pic/Toi5.png
 
 https://drive.google.com/file/d/1ATVbWapObPuf_ml00kS2fTWWI87SptCV/view?usp=drivesdk
 
@@ -235,9 +230,9 @@ https://drive.google.com/file/d/1ATVbWapObPuf_ml00kS2fTWWI87SptCV/view?usp=drive
 
 Thêm mục Hỏi Đáp trong tab “Tổng quan”, nếu bạn có điều gì cần hỏi thì hãy vào mục này 😂
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/10.png
+https://ipaa.pages.dev/SiidaStore/Pic/10.png
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/11.png
+https://ipaa.pages.dev/SiidaStore/Pic/11.png
 
 https://drive.google.com/file/d/1GyCHek0S2647BIC1CP5pzLwxwES7jSKq/view?usp=drivesdk
 
@@ -251,20 +246,19 @@ Thêm mới: Hướng dẫn cấu hình chi tiết và Phím tắt tự động 
 
 Tối ưu: Cải thiện cơ chế tự động gia hạn hằng ngày qua 4G, giúp hệ thống chạy mượt mà và ổn định hơn cho cả LocalDevVPN lẫn Egern VPN.
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/1eg.png
+https://ipaa.pages.dev/SiidaStore/Pic/1eg.png
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/2eg.png
+https://ipaa.pages.dev/SiidaStore/Pic/2eg.png
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/3eg.png
+https://ipaa.pages.dev/SiidaStore/Pic/3eg.png
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/4eg.png
+https://ipaa.pages.dev/SiidaStore/Pic/4eg.png
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/5eg.png
+https://ipaa.pages.dev/SiidaStore/Pic/5eg.png
 
 https://youtube.com/shorts/BkaWu7dfvQg?si=pZL7M3lG6RR1Wdn3
 
 https://drive.google.com/file/d/1zidjPo6JiLE-RH8bQwLg65rY_26tZ2Cp/view?usp=drivesdk
-
 
 14TTT: Guide: Tải App Bản Cũ Hoặc Đã Bị Xóa Khỏi AppStore
 
@@ -272,37 +266,35 @@ Hiện tại, Apple đang siết chặt các ứng dụng VPN tạo loopback h�
 
 Điều này gây nhiều bất tiện cho anh em dùng sideload. Giải pháp cứu cánh lúc này là iPadn – công cụ cho phép tải trực tiếp các phiên bản cũ từ App Store (như Egern bản cũ vẫn còn loopback), hoặc thậm chí tải lại cả những app đã bị gỡ như LocalDevVPN:
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/8ege.png
+https://ipaa.pages.dev/SiidaStore/Pic/8ege.png
 
 Hướng dẫn thực hiện:
 
 Bước 1: Tìm trên google “iPadn github” và vào trang đầu tiên. Tải file ipa của iPadn về, sau đó cài đặt vào máy bằng công cụ bất kỳ (ở đây mình dùng LiveContainer):
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/9ege.jpg
+https://ipaa.pages.dev/SiidaStore/Pic/9ege.jpg
 
 Bước 2: Mở iPadn, chuyển sang tab Account và đăng nhập Apple ID của bạn (tài khoản bạn vẫn dùng để tải app trên App Store):
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/1ege.png
+https://ipaa.pages.dev/SiidaStore/Pic/1ege.png
 
 Bước 3: Chuyển sang tab Search và tìm kiếm ứng dụng cần tải:
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/2ege.png
+https://ipaa.pages.dev/SiidaStore/Pic/2ege.png
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/3ege.png
+https://ipaa.pages.dev/SiidaStore/Pic/3ege.png
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/4ege.png
+https://ipaa.pages.dev/SiidaStore/Pic/4ege.png
 
 Bước 4: Kéo xuống mục “Filter by date range” để xem danh sách các phiên bản cũ và chọn tải bản phù hợp. (Ví dụ với Egern, mình chọn tải bản 2.21.0 vì vẫn còn hỗ trợ loopback):
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/5ege.png
+https://ipaa.pages.dev/SiidaStore/Pic/5ege.png
 
 Bước 5: Đợi tải xong, bạn qua tab Download, nhấn Install để cài đặt và mở lên sử dụng như bình thường:
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/6ege.png
+https://ipaa.pages.dev/SiidaStore/Pic/6ege.png
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/7ege.png
-
-
+https://ipaa.pages.dev/SiidaStore/Pic/7ege.png
 
 15TTT: Update 16/12 Tối Ưu Refresh 4G Qua Phím Tắt & Tự Động Dò Máy Chủ
 
@@ -312,10 +304,9 @@ Bản cập nhật mới mang đến các cải tiến nổi bật sau:
 
 • Tinh chỉnh lại một số chi tiết giao diện để mang lại trải nghiệm đồng bộ và mượt mà hơn.
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/15TTT.png
+https://ipaa.pages.dev/SiidaStore/Pic/15TTT.png
 
 https://drive.google.com/file/d/1cZYFq8tY_jDS2Pv0Eiq45QcqMdtHNs7U/view?usp=drivesdk
-
 
 16TTT: Update 20/12 Làm Mới Qua Phím Tắt Siêu Thông Minh
 
@@ -331,39 +322,34 @@ https://drive.google.com/file/d/1cZYFq8tY_jDS2Pv0Eiq45QcqMdtHNs7U/view?usp=drive
 
 🏵️ Tinh chỉnh & Đồng bộ giao diện: Chăm chút lại bố cục cho Giao diện đồng nhất và liền mạch.
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/16ttt1.png
+https://ipaa.pages.dev/SiidaStore/Pic/16ttt1.png
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/16ttt2.png
+https://ipaa.pages.dev/SiidaStore/Pic/16ttt2.png
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/16ttt3.mp4
+https://ipaa.pages.dev/SiidaStore/Pic/16ttt3.mp4
 
 https://drive.google.com/file/d/1YPaG20PWvLuBfNiOJ_Ns83W5UDMy3n8u/view?usp=drivesdk
-
-
 
 17TTT:Update 23/12 Kiểm Tra Ngầm & Tự Chốt Máy Chủ V3 Thế Hệ Mới
 
 ✨ Điểm sáng trong bản cập nhật này:
 
-🚀 Kiểm duyệt máy chủ 3 tầng & Tự động đổi không cần hỏi: Ngay khi mở app, hệ thống âm thầm quét song song toàn bộ danh sách máy chủ theo chuẩn V3 mới nhất — tự động gạch tên các máy chủ V1 đời cũ, máy chủ "sống ảo" hoặc lệch giờ, ưu tiên chọn máy chủ hệ macOS mượt nhất và tự chốt chuyển luôn cho bạn nếu máy chủ cũ gặp sự cố.
+🚀 Kiểm duyệt máy chủ 3 tầng & Tự động đổi không cần hỏi: Ngay khi mở app, hệ thống âm thầm quét song song toàn bộ danh sách máy chủ theo chuẩn V3 mới nhất — tự động gạch tên các máy chủ V1 đời cũ, máy chủ “sống ảo” hoặc lệch giờ, ưu tiên chọn máy chủ hệ macOS mượt nhất và tự chốt chuyển luôn cho bạn nếu máy chủ cũ gặp sự cố.
 
 ❄️ Thông báo hiển thi máy chủ lúc mới vào app cũng được thu gọn thành dải thẻ nhỏ trên cùng tự tắt sau 5 giây, không khóa cảm ứng nên bạn vẫn thoải mái thao tác mọi thứ bên dưới như bình thường.
 
-🧠 Bắt bài lỗi "Hết hạn phiên (1100)" ảo & Tự cứu tài khoản ngầm: Khi gặp một máy chủ dở chứng báo lỗi hết hạn đăng nhập giả, hệ thống không vội làm phiền bạn mà tự nhảy sang máy chủ khác để kiểm chứng chéo. Nếu phiên Apple hết hạn thật, app sẽ tự động đăng nhập ngầm ở hậu trường để nối lại phiên luôn mà bạn không cần nhập lại mật khẩu hay mã 2FA.
+🧠 Bắt bài lỗi “Hết hạn phiên (1100)” ảo & Tự cứu tài khoản ngầm: Khi gặp một máy chủ dở chứng báo lỗi hết hạn đăng nhập giả, hệ thống không vội làm phiền bạn mà tự nhảy sang máy chủ khác để kiểm chứng chéo. Nếu phiên Apple hết hạn thật, app sẽ tự động đăng nhập ngầm ở hậu trường để nối lại phiên luôn mà bạn không cần nhập lại mật khẩu hay mã 2FA.
 
-🛡️ Hai khoang định danh dự phòng & Cách ly máy chủ lỗi: Trang bị sẵn 2 khoang dữ liệu định danh (chính & dự phòng) tự động xoay vòng khi cần. Máy chủ nào bị Apple từ chối sẽ bị đưa vào diện "cách ly" 30 phút để không làm vướng các lần cài app tiếp theo, đồng thời nạp sẵn dữ liệu nóng để bạn bấm Cài IPA hay Gia hạn là chạy vèo ngay.
+🛡️ Hai khoang định danh dự phòng & Cách ly máy chủ lỗi: Trang bị sẵn 2 khoang dữ liệu định danh (chính & dự phòng) tự động xoay vòng khi cần. Máy chủ nào bị Apple từ chối sẽ bị đưa vào diện “cách ly” 30 phút để không làm vướng các lần cài app tiếp theo, đồng thời nạp sẵn dữ liệu nóng để bạn bấm Cài IPA hay Gia hạn là chạy vèo ngay.
 
-⚡ Nhớ phiên thông minh & Biết "nhường đường" tức thì: Nếu máy chủ vừa được kiểm tra tốt trong 25 phút gần nhất, khi mở lại app hệ thống chỉ lướt ping siêu tốc trong chớp mắt để tránh bị Apple soi. Đặc biệt, hễ bạn chạm tay bấm Cài đặt hay Làm mới ứng dụng, trình kiểm tra ngầm sẽ lập tức rút lui trong 0.25 giây để nhường trọn 100% tốc độ mạng cho bạn.
+⚡ Nhớ phiên thông minh & Biết “nhường đường” tức thì: Nếu máy chủ vừa được kiểm tra tốt trong 25 phút gần nhất, khi mở lại app hệ thống chỉ lướt ping siêu tốc trong chớp mắt để tránh bị Apple soi. Đặc biệt, hễ bạn chạm tay bấm Cài đặt hay Làm mới ứng dụng, trình kiểm tra ngầm sẽ lập tức rút lui trong 0.25 giây để nhường trọn 100% tốc độ mạng cho bạn.
 
-🩺 Nâng cấp Bác Sĩ Hệ Thống: Mục khám Máy chủ trong Bác Sĩ Hệ Thống nay hiển thị rõ từng bước dò máy chủ V3, phân biệt rành mạch giữa "lỗi do máy chủ" và "lỗi do tài khoản Apple ID".
+🩺 Nâng cấp Bác Sĩ Hệ Thống: Mục khám Máy chủ trong Bác Sĩ Hệ Thống nay hiển thị rõ từng bước dò máy chủ V3, phân biệt rành mạch giữa “lỗi do máy chủ” và “lỗi do tài khoản Apple ID”.
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/17ttt1.png
+https://ipaa.pages.dev/SiidaStore/Pic/17ttt1.png
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/17ttt2.png
+https://ipaa.pages.dev/SiidaStore/Pic/17ttt2.png
 
-https://raw.githubusercontent.com/Nguyenhuyhoan/Test/main/17ttt3.mp4
+https://ipaa.pages.dev/SiidaStore/Pic/17ttt3.mp4
 
 https://drive.google.com/file/d/1VGe7R8ehOtHTGw1vLp31ens8UrxBcs-7/view?usp=drivesdk
-
-
-
