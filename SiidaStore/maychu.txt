@@ -7,6 +7,9 @@ https://ani.stikstore.app
 Stikstore 2
 https://ani2.stikstore.app
 
+StikStore 3
+https://ani3.stikstore.app
+
 iLoader
 https://ani.iloader.app
 
