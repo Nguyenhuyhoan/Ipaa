@@ -355,7 +355,7 @@ https://ipaa.pages.dev/SiidaStore/Pic/17ttt3.mp4
 https://drive.google.com/file/d/1VGe7R8ehOtHTGw1vLp31ens8UrxBcs-7/view?usp=drivesdk
 
 
-18TTT:Update 28/12: Hỗ trợ tối ưu Lara F2, Đề xuất Máy chủ Anisette & Tinh chỉnh tổng thể
+18TTT:Update 28/12: Hỗ trợ tối ưu Lara F2, Đề xuất Máy chủ & Tinh chỉnh tổng thể
 
 💡 Lara F2 là gì?
 Lara F2 là công cụ mã nguồn mở hỗ trợ tùy biến hệ thống iOS và vượt giới hạn 3 ứng dụng (Bypass 3-app limit) trên các thiết bị iPhone/iPad chưa jailbreak.
