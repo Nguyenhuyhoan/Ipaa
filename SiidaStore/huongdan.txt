@@ -200,6 +200,9 @@ https://ipaa.pages.dev/SiidaStore/Pic/1.mp4
 
 https://drive.google.com/file/d/1xInvBb75pGb4q_j76dnNECIcs1B1-BzR/view?usp=drivesdk
 
+
+
+
 10TTT:Update Mục Hỏi Đáp 7/12
 
 Thêm mục Hỏi Đáp trong tab “Tổng quan”, nếu bạn có điều gì cần hỏi thì hãy vào mục này 😂
@@ -209,6 +212,8 @@ https://ipaa.pages.dev/SiidaStore/Pic/10.png
 https://ipaa.pages.dev/SiidaStore/Pic/11.png
 
 https://drive.google.com/file/d/1GyCHek0S2647BIC1CP5pzLwxwES7jSKq/view?usp=drivesdk
+
+
 
 11TTT:Update 8/12 Giao Diện Tối
 
@@ -226,15 +231,7 @@ https://ipaa.pages.dev/SiidaStore/Pic/Toi5.png
 
 https://drive.google.com/file/d/1ATVbWapObPuf_ml00kS2fTWWI87SptCV/view?usp=drivesdk
 
-10TTT:Update Mục Hỏi Đáp 7/12
 
-Thêm mục Hỏi Đáp trong tab “Tổng quan”, nếu bạn có điều gì cần hỏi thì hãy vào mục này 😂
-
-https://ipaa.pages.dev/SiidaStore/Pic/10.png
-
-https://ipaa.pages.dev/SiidaStore/Pic/11.png
-
-https://drive.google.com/file/d/1GyCHek0S2647BIC1CP5pzLwxwES7jSKq/view?usp=drivesdk
 
 12TTT:Update 11/12 Dùng Egern VPN thay thế cho LocalDevVPN
 
@@ -259,6 +256,9 @@ https://ipaa.pages.dev/SiidaStore/Pic/5eg.png
 https://youtube.com/shorts/BkaWu7dfvQg?si=pZL7M3lG6RR1Wdn3
 
 https://drive.google.com/file/d/1zidjPo6JiLE-RH8bQwLg65rY_26tZ2Cp/view?usp=drivesdk
+
+
+
 
 14TTT: Guide: Tải App Bản Cũ Hoặc Đã Bị Xóa Khỏi AppStore
 
@@ -296,6 +296,9 @@ https://ipaa.pages.dev/SiidaStore/Pic/6ege.png
 
 https://ipaa.pages.dev/SiidaStore/Pic/7ege.png
 
+
+
+
 15TTT: Update 16/12 Tối Ưu Refresh 4G Qua Phím Tắt & Tự Động Dò Máy Chủ
 
 Bản cập nhật mới mang đến các cải tiến nổi bật sau:
@@ -307,6 +310,9 @@ Bản cập nhật mới mang đến các cải tiến nổi bật sau:
 https://ipaa.pages.dev/SiidaStore/Pic/15TTT.png
 
 https://drive.google.com/file/d/1cZYFq8tY_jDS2Pv0Eiq45QcqMdtHNs7U/view?usp=drivesdk
+
+
+
 
 16TTT: Update 20/12 Làm Mới Qua Phím Tắt Siêu Thông Minh
 
@@ -329,6 +335,9 @@ https://ipaa.pages.dev/SiidaStore/Pic/16ttt2.png
 https://ipaa.pages.dev/SiidaStore/Pic/16ttt3.mp4
 
 https://drive.google.com/file/d/1YPaG20PWvLuBfNiOJ_Ns83W5UDMy3n8u/view?usp=drivesdk
+
+
+
 
 17TTT:Update 23/12 Kiểm Tra Ngầm & Tự Chốt Máy Chủ V3 Thế Hệ Mới
 
@@ -353,6 +362,8 @@ https://ipaa.pages.dev/SiidaStore/Pic/17ttt2.png
 https://ipaa.pages.dev/SiidaStore/Pic/17ttt3.mp4
 
 https://drive.google.com/file/d/1VGe7R8ehOtHTGw1vLp31ens8UrxBcs-7/view?usp=drivesdk
+
+
 
 
 18TTT:Update 28/12: Hỗ trợ tối ưu Lara F2, Đề xuất Máy chủ & Tinh chỉnh tổng thể
@@ -381,4 +392,31 @@ https://ipaa.pages.dev/SiidaStore/Pic/18ttt4.mp4
 https://drive.google.com/file/d/16ZiB4eTvlPO3rIz3mQVJipYjqsTUlB9-/view?usp=drivesdk
 
 
+
+
+
+19TTT:Update 29/12 Fix Lỗi Đăng Nhập Tạm Thời
+
+⚠️ Lưu ý quan trọng:
+Đây là bản vá tạm thời (không chính thức) nhằm khắc phục tình trạng lỗi đăng nhập SideStore hiện tại, chưa phải bản fix chính thức từ đội ngũ SideStore. Bản cập nhật này tích hợp bộ vá thử lại đăng nhập (sign-in retries) từ BariStore (do @itzzArshad triển khai với sự hỗ trợ của AI). Vì vậy, nếu bản cũ bạn đang dùng vẫn ổn thì không cần nâng cấp, hãy chờ bản fix chính thức từ đội ngũ SideStore. Còn nếu lỡ bản cũ không đăng nhập được, hãy thử bản này.
+
+✨ Các điểm sửa lỗi nổi bật trong bản này:
+
+🔧 Fix lỗi 503: Đổi chuỗi định danh thiết bị mặc định sang <Mac OS X;...> thay vì <macOS;...> (đang bị Apple từ chối). Các cấu hình ghi đè cũ đã lưu trên máy cũng tự động được chỉnh lại cho chuẩn.
+
+🔄 Fix lỗi -29004: Khi danh tính (identity) bị Apple từ chối, hệ thống tự động tạo danh tính mới (kèm số serial giả lập) và tự thử đăng nhập lại, tối đa 20 lần trên mỗi máy chủ (qua 2 máy chủ).
+
+🔑 Fix lỗi -20970: Các yêu cầu xác thực mật khẩu nay khai báo rõ tên ứng dụng gửi yêu cầu.
+
+🌐 Tự động lọc & chuyển Máy chủ: Hệ thống tự bỏ qua các máy chủ đang sập hoặc sử dụng thư viện Android của Apple, rồi tự động chuyển sang máy chủ tiếp theo.
+
+🛡️ Cơ chế bảo vệ tài khoản: Tự động dừng thử lại ngay lập tức nếu phát hiện sai mật khẩu, bị giới hạn lượt (rate limit) hoặc tài khoản bị khóa. Nhấn Hủy (Cancel) sẽ dừng tiến trình thử lại ngay lập tức.
+
+♻️ Giữ ổn định khi Gia hạn (Refresh): Luôn giữ nguyên danh tính đang hoạt động tốt cho đến khi Apple chấp nhận danh tính mới, và tuyệt đối không bao giờ tráo sang danh tính dùng chung của máy chủ.
+
+📌 Ghi chú: Cơ chế thử lại được port từ BariStore (giấy phép MIT), tạm dùng ổn định trong thời gian chờ bản vá chính thức từ đội ngũ SideStore.
+
+
+
+https://drive.google.com/file/d/1AYoAZrGNBiBPOFNiDYxXeOOhoozL5Wng/view?usp=drivesdk
 
