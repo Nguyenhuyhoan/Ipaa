@@ -416,7 +416,7 @@ https://drive.google.com/file/d/16ZiB4eTvlPO3rIz3mQVJipYjqsTUlB9-/view?usp=drive
 
 📌 Ghi chú: Cơ chế thử lại được port từ BariStore (giấy phép MIT), tạm dùng ổn định trong thời gian chờ bản vá chính thức từ đội ngũ SideStore.
 
-
+https://ipaa.pages.dev/SiidaStore/Pic/19ttt.mp4
 
 https://drive.google.com/file/d/1AYoAZrGNBiBPOFNiDYxXeOOhoozL5Wng/view?usp=drivesdk
 
