@@ -420,3 +420,23 @@ https://ipaa.pages.dev/SiidaStore/Pic/19ttt.mp4
 
 https://drive.google.com/file/d/1AYoAZrGNBiBPOFNiDYxXeOOhoozL5Wng/view?usp=drivesdk
 
+
+20TTT:Thông Báo: Chuyển Sang Duy Trì Bản Mod SideStore Gốc
+
+Hiện tại quỹ thời gian của mình khá hạn hẹp, trong khi việc mod phiên bản gộp LiveContainer + SideStore phải chỉnh sửa và đồng bộ rất nhiều file khác nhau, tốn khá nhiều công sức mỗi lần cập nhật. Ngược lại, phiên bản SideStore gốc lại gọn gàng hơn và chỉ cần chỉnh sửa ít file hơn rất nhiều.
+
+Vì vậy, để vẫn có thể tiếp tục duy trì, cập nhật kịp thời và chăm chút tốt nhất cho từng bản phát hành, từ giờ mình xin phép dừng mod phiên bản gộp LiveContainer + SideStore. Thay vào đó, mình sẽ chỉ tập trung mod phiên bản SideStore gốc và đăng tải lên đây cho anh em sử dụng.
+
+✨ Quà ra mắt — Phiên bản SideStore Mod đầu tiên đã sẵn sàng!
+
+🚀 Kế thừa đầy đủ: Phiên bản SideStore đầu tiên này đã tích hợp sẵn toàn bộ những tinh chỉnh, tính năng hữu ích và các bản sửa lỗi từ phiên bản LiveContainer + SideStore trước đó.
+
+⚡ Tối ưu sâu hơn: Đã được tinh chỉnh và tối ưu thêm để ứng dụng vận hành nhẹ nhàng, mượt mà và ổn định hơn nữa.
+
+Rất mong anh em thông cảm cho sự thay đổi này và tiếp tục ủng hộ các bản SideStore Mod sắp tới nhé! ❤️
+
+https://ipaa.pages.dev/SiidaStore/Pic/20ttt1.mp4
+
+https://ipaa.pages.dev/SiidaStore/Pic/20ttt2.mov
+
+https://drive.google.com/file/d/1rhFW0pCL9KD2KtzW_-qX7lbNqnqquoYp/view?usp=drivesdk
