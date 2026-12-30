@@ -1,4 +1,4 @@
-https://mac-ani.jkcoxson.com | 2026-12-30T19:52:53+07:00 | 787ms
+https://mac-ani.jkcoxson.com | 2026-12-30T21:10:28+07:00 | 390ms
 https://ani.jkcoxson.com | 2026-12-30T17:06:42+07:00 | 794ms
 https://new.ani.sidestore.io | 2026-12-30T06:46:19+07:00 | 663ms
 https://ani.zeejb.com | 2026-12-30T06:47:14+07:00 | 673ms
