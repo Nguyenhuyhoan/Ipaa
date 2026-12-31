@@ -5,3 +5,4 @@ https://ani.zeejb.com | 2026-12-30T06:47:14+07:00 | 673ms
 https://ani2.stikstore.app | 2026-12-31T12:39:31+07:00 | 740ms
 https://ani3.stikstore.app | 2026-12-30T21:11:57+07:00 | 430ms
 https://ani.stikstore.app | 2026-12-31T06:17:07+07:00 | 895ms
+https://ani.sidestore.zip | 2026-12-31T14:27:42+07:00 | 875ms
